@@ -354,6 +354,32 @@ jobs:
           assert all(i["review_status"] == "pending_review" and i["review_questions"]
                      for s in result["document"]["sections"] for i in s["items"])
           assert "alex@example.com" not in process.stdout
+          pending_content_args = content_args.copy()
+          def content_choices(report):
+              doc = report["document"]
+              return {"schema_version": 1, "decision_version": "section-content-decisions-v1",
+                  "section_content_version": doc["section_content_version"],
+                  "plan_sha256": doc["plan_sha256"],
+                  "wording_document_sha256": doc["wording_document_sha256"],
+                  "content_selection_sha256": doc["content_selection_sha256"],
+                  "content_document_sha256": report["document_sha256"],
+                  "items": [{"source_ref": i["source_ref"], "decision": "approve",
+                      "reason": "Synthetic gate assertion, not proficiency or attendance proof.",
+                      "context_disposition": "cited_usage_reviewed" if s["section"] == "skills"
+                          else "recorded_course_name_only",
+                      "source_passages": [{"accomplishment_id": c["accomplishment_id"],
+                          "source_span": {"start": 0, "end": len(c["source_statement"]),
+                                          "text": c["source_statement"]}} for c in i["cited_context"]],
+                      "acknowledged_findings": [f for f in report["findings"]
+                                                if f["source_ref"] == i["source_ref"]]}
+                      for s in doc["sections"] for i in s["items"]]}
+          Path("content-decisions.json").write_text(json.dumps(content_choices(result)))
+          process = subprocess.run(pending_content_args + ["--decisions", "content-decisions.json",
+              "--confirm-decisions"], capture_output=True, text=True, check=False, timeout=10)
+          assert process.returncode == 3, process.stderr
+          pending = json.loads(process.stdout)
+          assert pending["items"][1]["review_status"] == "pending_review"  # no cited Git usage
+          assert not pending["rendering_authorized"]
           content_args[3] = "assemble-resume"
           content_args[content_args.index("--content-selection")] = "--metadata-selection"
           content_args[content_args.index("--metadata-selection") + 1] = str(
@@ -365,6 +391,30 @@ jobs:
           assert {i["section"] for i in result["issues"]
                   if i["code"] == "unscoped_section_unresolved"} == {"skills", "coursework"}
           assert not result["rendering_authorized"]
+          # Separate fictional selection for the positive gate; never silently trim real content.
+          choices = json.loads((root / "examples/content/backend_intern.content.json").read_text())
+          choices["skills"] = choices["skills"][:1]
+          Path("reviewed-content-selection.json").write_text(json.dumps(choices))
+          pending_content_args[pending_content_args.index("--content-selection") + 1] = "reviewed-content-selection.json"
+          process = subprocess.run(pending_content_args, capture_output=True, text=True,
+                                   check=False, timeout=10)
+          assert process.returncode == 0, process.stderr
+          report = json.loads(process.stdout)
+          Path("content-decisions.json").write_text(json.dumps(content_choices(report)))
+          process = subprocess.run(pending_content_args + ["--decisions", "content-decisions.json",
+              "--confirm-decisions"], capture_output=True, text=True, check=False, timeout=10)
+          assert process.returncode == 0, process.stderr
+          assert json.loads(process.stdout)["status"] == "section_content_approved_by_user"
+          content_args += ["--content-selection", "reviewed-content-selection.json",
+                           "--content-decisions", "content-decisions.json", "--confirm-content-decisions"]
+          process = subprocess.run(content_args, capture_output=True, text=True,
+                                   check=False, timeout=10)
+          assert process.returncode == 3, process.stderr  # other scopes still pending
+          report = json.loads(process.stdout)
+          assert report["content_attestations"]["status"] == "section_content_approved_by_user"
+          assert report["section_content_findings"] and report["document"]["schema_version"] == 2
+          assert not any(i["code"] == "unscoped_section_unresolved" for i in report["issues"])
+          assert not report["rendering_authorized"]
           seed = run([], 0)
           response = {"schema_version": 1,
                       "plan_sha256": seed["document"]["plan_sha256"],

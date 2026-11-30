@@ -61,7 +61,14 @@ def test_installed_entrypoints_are_read_only(entrypoint: str, tmp_path: Path) ->
         (["suggest-wording", "--help"], ["--provider", "--confirm-local-data", "--objective"]),
         (
             ["review-content", "--help"],
-            ["--profile", "--draft", "--content-selection", "--confirm-review"],
+            [
+                "--profile",
+                "--draft",
+                "--content-selection",
+                "--confirm-review",
+                "--decisions",
+                "--confirm-decisions",
+            ],
         ),
         (
             ["assemble-resume", "--help"],
@@ -72,6 +79,9 @@ def test_installed_entrypoints_are_read_only(entrypoint: str, tmp_path: Path) ->
                 "--metadata-decisions",
                 "--confirm-bullet-decisions",
                 "--confirm-metadata-decisions",
+                "--content-selection",
+                "--content-decisions",
+                "--confirm-content-decisions",
             ],
         ),
     ],

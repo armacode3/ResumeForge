@@ -97,15 +97,20 @@ prove facts or assemble/authorize rendering of a complete resume.
 
 `assemble-resume` now combines the exact current wording and explicitly selected metadata into a
 structured component snapshot. It lists unresolved content, required-field and review issues, with
-optional separately confirmed current bullet/metadata decisions. `components_reviewed` means only
-that the limited v1 checklist passed, not full-resume approval, semantic proof or rendering authority.
-Skills/coursework remain unresolved placeholders. See
+optional separately confirmed current bullet/metadata/content decisions. `components_reviewed` means
+only that the limited v2 checklist passed, not full-resume approval, semantic proof or rendering authority.
+Skills/coursework stay unresolved unless explicitly selected and independently reviewed. See
 [docs/STRUCTURED_ASSEMBLY.md](docs/STRUCTURED_ASSEMBLY.md).
 
 `review-content` now inspects explicitly selected recorded skills/coursework, with optional
 user-cited current-plan accomplishment context and neutral usage/contribution questions. Every
 item remains pending; literal mentions do not prove proficiency, attendance or qualification.
-No answers are saved or approvals transferred, and assembly blockers remain unchanged. See
+No answers are saved or approvals transferred by inspection. Separate `--decisions` with
+`--confirm-decisions` now applies snapshot-bound user attestations: skills require reviewed cited
+source passages; coursework is recorded-name-only, not attendance/completion/proficiency proof.
+`assemble-resume` can independently reapply these through `--content-selection`, `--content-decisions`
+and `--confirm-content-decisions`; assembly output/readiness is now v2 and rendering stays false.
+See [docs/SECTION_CONTENT_DECISIONS.md](docs/SECTION_CONTENT_DECISIONS.md) and
 [docs/SECTION_CONTENT_REVIEW.md](docs/SECTION_CONTENT_REVIEW.md). The adopted evidence-first
 tailoring boundaries and planned intake/gap/change-report stages are recorded in
 [docs/TAILORING_WORKFLOW.md](docs/TAILORING_WORKFLOW.md).

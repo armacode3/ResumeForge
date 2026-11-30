@@ -4,8 +4,9 @@
 current wording/plan inspection. Optional user-cited accomplishment references preserve original
 statements and scope; they are context for review, **not semantic support or verified proficiency**.
 Every item stays pending. A course name establishes no enrollment, completion, grade or institution.
-This first slice provides neutral review questions; it does not save answers, import new facts,
-apply decisions, resolve assembly blockers or authorize rendering.
+Inspection provides neutral review questions; it does not save answers, import new facts,
+apply decisions or authorize rendering. Separate explicit content decisions and deliberate
+assembly integration are now available; see [SECTION_CONTENT_DECISIONS.md](SECTION_CONTENT_DECISIONS.md).
 
 ## Explicit private workflow
 
@@ -26,7 +27,8 @@ resumeforge review-content \
 
 All six paths and confirmation are required before input I/O. Content selection JSON is parsed
 before profile access. No implicit profile/seed, provider, research, URL fetching, generic approval,
-interactive input, automatic file writing or migration exists. Keep all real inputs/reports private.
+interactive input, automatic file writing or migration exists. Optional `--decisions` requires
+separate `--confirm-decisions`; ordinary inspection behavior is unchanged. Keep all inputs private.
 The plan must already include the selected `skills`/`coursework` sections, either explicitly through
 `include_sections` or required preferences. Change plan selection and reseed/review the draft when
 needed; content choices cannot create a new section behind your back.
@@ -123,8 +125,9 @@ observations, then the empty-overall observation. No score/rank, requirement sat
 and false” inference or automatic content selection. Review full sources even when a mention exists.
 
 All records, including exact source copies, stay pending. No bullet/metadata attestation transfers
-to skill/course claims. `assemble-resume` deliberately still reports `unscoped_section_unresolved`:
-this review is not an assembly input or a new approval path. Scope is
+to skill/course claims. Without explicit content selection and independent content decisions,
+`assemble-resume` still reports unresolved content; this review envelope is not assembly input.
+The separate decision path does not change pending source records. Inspection scope is
 `selected_section_content_only`, `rendering_authorized: false` for every result.
 
 ## Limits, examples and next boundary
@@ -150,7 +153,7 @@ requirements_reviewed=True, selection_reviewed=True, content_selection_reviewed=
 `load_section_content_selection` are exported from `resumeforge.resume`. Safe failures raise
 `ResumeError`; local file loading can raise `InputError`.
 
-Next: a separately confirmed snapshot-bound skill/coursework user-decision contract and deliberate
-assembly integration, retaining source questions/context and unresolved states. New-answer intake,
-before-edit requirement gap reports and proposed change/omission reports remain separate work;
+Separately confirmed snapshot-bound content decisions and deliberate assembly integration now
+retain source questions/context and unresolved states; see `SECTION_CONTENT_DECISIONS.md`.
+New-answer intake, before-edit gap reports and proposed change/omission reports remain separate work;
 see [TAILORING_WORKFLOW.md](TAILORING_WORKFLOW.md). No research, new inference or PDF work is implied.

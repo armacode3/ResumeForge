@@ -5,12 +5,14 @@ from typing import Annotated, Literal
 from pydantic import Field
 
 from resumeforge.profile.models import CompletionStatus, EntryId, ResumeSection
+from resumeforge.resume.content_decision_models import ContentAttestations
 from resumeforge.resume.metadata_models import (
     AppliedMetadataDecision,
     MetadataField,
     MetadataReview,
 )
 from resumeforge.resume.models import AppliedBulletDecision, Digest, ResumeBullet, ResumeModel
+from resumeforge.resume.section_content_models import SectionContentFinding, SectionContentItem
 
 IssueCode = Literal[
     "plan_conflict",
@@ -28,6 +30,10 @@ IssueCode = Literal[
     "metadata_decision_pending",
     "metadata_decision_rejected",
     "metadata_decision_blocked",
+    "section_content_empty",
+    "content_decision_pending",
+    "content_decision_rejected",
+    "content_decision_blocked",
 ]
 
 
@@ -42,16 +48,20 @@ class StructuredSection(ResumeModel):
     section: ResumeSection
     required: bool
     entries: tuple[StructuredEntry, ...]
+    items: tuple[SectionContentItem, ...] = ()
 
 
 class StructuredResume(ResumeModel):
-    schema_version: Annotated[int, Field(ge=1, le=1)]
-    assembly_version: Literal["structured-resume-assembly-v1"] = "structured-resume-assembly-v1"
+    schema_version: Annotated[int, Field(ge=2, le=2)]
+    assembly_version: Literal["structured-resume-assembly-v2"] = "structured-resume-assembly-v2"
     status: Literal["needs_review"] = "needs_review"
     plan_sha256: Digest
     wording_document_sha256: Digest
     metadata_selection_sha256: Digest
     metadata_document_sha256: Digest
+    section_content_version: Literal["source-bound-section-content-v1"] | None = None
+    content_selection_sha256: Digest | None = None
+    section_content_document_sha256: Digest | None = None
     header: tuple[MetadataField, ...]
     sections: tuple[StructuredSection, ...]
 
@@ -86,7 +96,7 @@ class MetadataAttestations(ResumeModel):
 
 
 class AssemblyResult(ResumeModel):
-    readiness_version: Literal["structured-resume-readiness-v1"] = "structured-resume-readiness-v1"
+    readiness_version: Literal["structured-resume-readiness-v2"] = "structured-resume-readiness-v2"
     scope: Literal["structured_components_only"] = "structured_components_only"
     rendering_authorized: Literal[False] = False
     status: Literal["blocked_by_plan", "needs_review", "components_reviewed"]
@@ -95,5 +105,7 @@ class AssemblyResult(ResumeModel):
     review: MetadataReview
     bullet_attestations: BulletAttestations | None
     metadata_attestations: MetadataAttestations | None
+    content_attestations: ContentAttestations | None = None
+    section_content_findings: tuple[SectionContentFinding, ...] = ()
     issues: tuple[AssemblyIssue, ...]
     warnings: tuple[str, ...]

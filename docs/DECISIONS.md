@@ -581,3 +581,30 @@ JSON or truncation. No contact or unselected list disclosure, provider, write-ba
 new dependency, content decisions or rendering authorization. See `docs/SECTION_CONTENT_REVIEW.md`.
 `docs/TAILORING_WORKFLOW.md` records adopted future intake/gap/change-report/research/rendering limits;
 those are not claims that the future stages already work.
+
+## ADR-026 — Independent source-bound skill usage and course-name-only user attestations
+
+**Status:** Implemented in 0.21.0, offline only.
+
+Reconstruct current content inspection from original sources, explicit draft/selection and exact
+review gates; never load a report/receipt as authority. A strict separate v1 decision file binds
+decision/content policy plus exact plan/wording/selection/document hashes. Require selected unique
+refs, explicit approve/reject reasons, context dispositions, exact per-citation source passages and
+current per-item observation acknowledgements. Exact spans and acknowledgements are user review
+records, not semantic equivalence, personal-use proof or automatic verified-skill promotion.
+
+Skills need nonempty explicitly cited eligible selected accomplishments and reviewed passages for
+every citation. Coursework attests only to the recorded course name, never attendance, completion,
+institution or proficiency; any supplied citations still need passages. Non-use, uncertainty,
+revision, missing choices/reviews and empty sections stay pending; rejections preserve content and
+plan conflicts block approvals. Reasons cannot waive missing skill usage. Keep all source questions,
+observations/caveats and underlying pending states visible. No answer capture or source write-back.
+
+Add deliberate optional assembly selection and independent decision confirmation, keeping bullet,
+metadata and content scopes separate. Recompute matching snapshots, retain pending item copies and
+separate applied records, and remove only satisfied finite content blockers. Version output schema
+and assembly/readiness policies to 2 rather than silently changing v1 semantics; no old receipt is
+loaded/upgraded and no profile/draft/source-inspection/bullet/metadata/provider policy migrates.
+Keep whole indented output bounded to 1 MiB, private and rendering false even when all finite
+component gates pass. No provider, dependency, research, live evaluation or full-resume approval.
+See `docs/SECTION_CONTENT_DECISIONS.md` for limits, exact semantics and user-review blind spots.

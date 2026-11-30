@@ -1073,3 +1073,61 @@
 - Next: separately confirmed snapshot-bound skill/coursework user decisions and deliberate assembly
   integration; new-answer source intake and before-edit gap/change reports follow separately. No
   semantic proof, full-resume/publication approval, rendering/PDFs, ranking, history or cloud inference.
+
+## Session 027 — Independent skill-usage/course-name decisions and assembly integration
+
+- User confirmed pending skill/coursework review was merged and authorized the next slice. Fetched
+  merged `main` at `5ba54ee`, fast-forwarded local main and created `feat/section-content-decisions`
+  from a clean tree. Prior `fdfc3e2` hosted Python 3.12/3.13 CI passed. No private profiles, drafts,
+  decisions or receipts were read, approved, migrated or promoted; no inference/research/model setup.
+- Defined separate unsigned selected-content attestations, never proficiency/attendance or source
+  truth. Added strict frozen v1 `SectionContentDecisions` binding current decision/content policy
+  and exact plan/wording/content-selection/content-document hashes. Each selected unique source ref
+  has approve/reject, nonblank reason, explicit context disposition, source passages and exact
+  per-item observation acknowledgements. New skill levels, facts, replacement labels and status
+  self-approval fields are forbidden; no historical report or receipt is input authority.
+- Added `apply_section_content_decisions` with four exact review/decision flags and fresh inspection.
+  Skills require nonempty current selected eligible citations and one reviewed exact original-source
+  passage per citation. Coursework scope is recorded name only, not attendance, enrollment, course
+  completion, institution or skill proof; any supplied citations still require reviewed passages.
+  Preserve Unicode source spans and complete context; literal agreement is not semantic support.
+- Unknown/unselected/cross-item references, stale bindings, edited observations and invalid source
+  spans fail without partial output. Missing choices/acknowledgements/passages/cited skill usage,
+  non-use, uncertainty and revision stay pending. Reasons cannot fill or waive missing usage.
+  Rejections retain selected labels/context; plan conflicts block approvals and dominate collective
+  status. Empty selected sets/planned content sections never pass by vacuity. All observations,
+  questions, caveats and source/wording pending records stay visible and unchanged.
+- Extended `review-content` with distinct `--decisions`/`--confirm-decisions`, validating combinations
+  before I/O and files before profile access. Ordinary inspection retains its behavior. Decision mode
+  exits 0 only for a nonempty wholly approved set with no empty planned content section; 3 preserves
+  pending/rejected/blocked reports, 1 rejects invalid/stale/oversized input/output without JSON,
+  2 rejects usage errors. Keep 1 MiB input/full default output bounds, 512 choices, 32 passages and
+  34 observations/item and 8,192-character reasons. No writes, new-answer capture or source promotion.
+- Added optional explicit content selection and independent content decisions/confirmation to
+  `assemble-resume`. Freshly recompute matching wording/content snapshots, preserve exact pending
+  item copies/context/questions in plan-ordered sections, retain findings and separate scoped
+  applied records without duplicating full wording context. All three scopes remain independent;
+  only satisfied finite content blockers can clear. Absent/empty/pending/rejected content stays
+  unresolved, rejection never trims items, and all existing metadata/bullet/required/count gates hold.
+- Versioned output-only structured schema/assembly/readiness to v2, binding optional current content
+  policy/selection/document identity; absent inputs yield null bindings and no extra value exposure.
+  No assembly input reader, old-receipt upgrade or implicit approval migration. Existing profile,
+  draft, provider, metadata, bullet and source-content inspection contracts/policies remain unchanged.
+  Even components_reviewed remains finite prerequisites only, with rendering_authorized false.
+- Tests cover narrow all/partial/empty/rejected/blocked states, unresolved dispositions and missing
+  usage, exact Unicode passages and all citations, observation/ref/policy/binding/privacy failures,
+  unchecked API models/bounds, exact flags/defaults, scope independence and assembly retention.
+  CI runtime-wheel smoke covers missing-usage pending behavior, narrow content success and unrelated
+  scope blockers; examples/frozen corpora/protocols/results and providers remain untouched.
+- Application 0.21.0; no dependency changes. Local Python 3.12.3: all 1,475 tests passed with
+  GitHub-like colors and 99.97% branch-aware coverage. Ruff lint/format, strict mypy (92 files),
+  dependency checks and source/wheel builds passed. Fresh locked editable/runtime-only installs,
+  all 1,475 tests against the installed wheel outside the repository (99.97% coverage) and the exact
+  CI runtime-wheel smoke passed. Reviewed all 22 staged public files and both distributions' paths/
+  content/secret patterns; private/runtime files are excluded, package sources match staging,
+  protected source/provider/evaluation contracts are unchanged and historical log append-only.
+  Hosted results are checked after push, not inferred from local success.
+- Added `docs/SECTION_CONTENT_DECISIONS.md`/ADR-026 and updated actual-status/related guides. Next:
+  guided new-answer source intake as pending review, followed by before-edit gap and proposed change/
+  omission reports. No semantic proof, full-resume/publication approval, PDF/layout/rendering,
+  automatic ranking, history, cloud inference or live evaluation rerun.

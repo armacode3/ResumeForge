@@ -83,6 +83,19 @@ policies and frozen evaluations stay unchanged. Next: separate snapshot-bound co
 and deliberate assembly integration. Follow adopted tailoring boundaries in
 `docs/TAILORING_WORKFLOW.md`; guided new-answer intake and gap/change reports remain future slices,
 not permission for research, PDF import, automatic ranking or rendering.
+Separate content decisions v1 now require original sources/current explicit draft/selection, four
+exact flags and current policy/plan/wording/selection/document bindings; read
+`docs/SECTION_CONTENT_DECISIONS.md`. Skill approval requires user-reviewed cited usage with exact
+source passages for every citation; coursework scope is recorded name only, not attendance or
+completion. Require current per-item observation acknowledgements. Missing/non-use/uncertain/
+revision reviews stay pending, rejection retains content, and plan conflicts block approvals. Empty
+sets/sections never pass. Passages/acknowledgements do not prove semantic support or skill level.
+Assembly output schema/policies are now v2, accepting optional explicit content selection and its
+independently confirmed decisions. Preserve pending items/questions/context/findings and separate
+attestations; do not import receipts or transfer other scopes. Keep absent/empty/unreviewed/rejected
+content unresolved, output bounded/private and rendering false even for components_reviewed.
+Original source/bullet/metadata/content-inspection contracts and frozen evaluations are unchanged.
+Next: guided new-answer source intake as pending review, not automatic fact promotion or inference.
 Omitted states stay unknown; version-1 profile/draft files need no rewrite (not old decisions).
 Read `docs/MATCHING.md` for the
 retrieval boundary.

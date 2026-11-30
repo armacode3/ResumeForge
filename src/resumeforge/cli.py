@@ -35,12 +35,14 @@ from resumeforge.resume import (
     ReviewWorksheet,
     apply_metadata_decisions,
     apply_review_decisions,
+    apply_section_content_decisions,
     assemble_resume,
     build_review_worksheet,
     load_metadata_decisions,
     load_metadata_selection,
     load_resume_document,
     load_review_decisions,
+    load_section_content_decisions,
     load_section_content_selection,
     review_metadata,
     review_resume,
@@ -615,6 +617,18 @@ def assemble_resume_command(
         Path | None,
         typer.Option("--metadata-decisions", help="Current v1 metadata field decisions."),
     ] = None,
+    content_selection: Annotated[
+        Path | None,
+        typer.Option("--content-selection", help="Explicit current skills/coursework choices."),
+    ] = None,
+    content_decisions: Annotated[
+        Path | None,
+        typer.Option("--content-decisions", help="Current separate skills/coursework decisions."),
+    ] = None,
+    confirm_content_decisions: Annotated[
+        bool,
+        typer.Option("--confirm-content-decisions", help="Confirm these exact content decisions."),
+    ] = False,
     confirm_review: Annotated[
         bool,
         typer.Option(
@@ -641,6 +655,12 @@ def assemble_resume_command(
         raise typer.BadParameter("Pair --bullet-decisions with --confirm-bullet-decisions.")
     if (metadata_decisions is not None) != confirm_metadata_decisions:
         raise typer.BadParameter("Pair --metadata-decisions with --confirm-metadata-decisions.")
+    if (content_decisions is not None) != confirm_content_decisions or (
+        content_decisions is not None and content_selection is None
+    ):
+        raise typer.BadParameter(
+            "Content decisions require --content-selection and --confirm-content-decisions."
+        )
     try:
         document = load_job(job)
         analysis = analyze_job(document, FakeProvider.from_file(requirements))
@@ -649,6 +669,12 @@ def assemble_resume_command(
         metadata_choices = load_metadata_selection(metadata_selection)
         bullet_choices = load_review_decisions(bullet_decisions) if bullet_decisions else None
         field_choices = load_metadata_decisions(metadata_decisions) if metadata_decisions else None
+        content_choices = (
+            load_section_content_selection(content_selection) if content_selection else None
+        )
+        content_attestations = (
+            load_section_content_decisions(content_decisions) if content_decisions else None
+        )
         candidate = load_profile(profile)
         result = assemble_resume(
             candidate.profile,
@@ -659,11 +685,15 @@ def assemble_resume_command(
             metadata_choices,
             bullet_decisions=bullet_choices,
             metadata_decisions=field_choices,
+            content_selection=content_choices,
+            content_decisions=content_attestations,
             requirements_reviewed=True,
             selection_reviewed=True,
             metadata_selection_reviewed=True,
             bullet_decisions_confirmed=confirm_bullet_decisions,
             metadata_decisions_confirmed=confirm_metadata_decisions,
+            content_selection_reviewed=content_selection is not None,
+            content_decisions_confirmed=confirm_content_decisions,
         )
     except (ProfileError, InputError, JobAnalysisError, PlanningError, ResumeError) as error:
         typer.echo(f"Structured assembly failed:\n{error}", err=True)
@@ -695,6 +725,16 @@ def review_content_command(
             help="Explicit skill/coursework source indices, labels and context refs.",
         ),
     ],
+    decisions: Annotated[
+        Path | None,
+        typer.Option("--decisions", help="Separate snapshot-bound content user decisions."),
+    ] = None,
+    confirm_decisions: Annotated[
+        bool,
+        typer.Option(
+            "--confirm-decisions", help="Confirm these exact skills/coursework decisions."
+        ),
+    ] = False,
     confirm_review: Annotated[
         bool,
         typer.Option(
@@ -703,37 +743,58 @@ def review_content_command(
         ),
     ] = False,
 ) -> None:
-    """Inspect pending selected skills/coursework and context; no verification or rendering."""
+    """Inspect skills/coursework or apply narrow user attestations; no rendering authority."""
     if not confirm_review:
         raise typer.BadParameter(
             "Review requirements and both selections, then pass --confirm-review."
         )
+    if (decisions is not None) != confirm_decisions:
+        raise typer.BadParameter("Pair --decisions with separate --confirm-decisions.")
     try:
         document = load_job(job)
         analysis = analyze_job(document, FakeProvider.from_file(requirements))
         choices = load_selection(selection)
         proposed = load_resume_document(draft)
         content_choices = load_section_content_selection(content_selection)
+        user_decisions = load_section_content_decisions(decisions) if decisions else None
         candidate = load_profile(profile)
-        result = review_section_content(
-            candidate.profile,
-            document,
-            analysis.requirements,
-            choices,
-            proposed,
-            content_choices,
-            requirements_reviewed=True,
-            selection_reviewed=True,
-            content_selection_reviewed=True,
+        result = (
+            apply_section_content_decisions(
+                candidate.profile,
+                document,
+                analysis.requirements,
+                choices,
+                proposed,
+                content_choices,
+                user_decisions,
+                requirements_reviewed=True,
+                selection_reviewed=True,
+                content_selection_reviewed=True,
+                decisions_confirmed=confirm_decisions,
+            )
+            if user_decisions is not None
+            else review_section_content(
+                candidate.profile,
+                document,
+                analysis.requirements,
+                choices,
+                proposed,
+                content_choices,
+                requirements_reviewed=True,
+                selection_reviewed=True,
+                content_selection_reviewed=True,
+            )
         )
     except (ProfileError, InputError, JobAnalysisError, PlanningError, ResumeError) as error:
         typer.echo(f"Section content review failed:\n{error}", err=True)
         raise typer.Exit(code=1) from None
     typer.echo(
-        "Offline pending skill/coursework review; no inference, verification "
+        "Offline skill/coursework review; no inference, independent verification "
         "or rendering authority.",
         err=True,
     )
     typer.echo(result.model_dump_json(indent=2))
-    if result.status == "blocked_by_plan":
+    if result.status == "blocked_by_plan" or (
+        decisions is not None and result.status != "section_content_approved_by_user"
+    ):
         raise typer.Exit(code=3)
