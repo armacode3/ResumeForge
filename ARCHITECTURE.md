@@ -69,6 +69,8 @@ src/resumeforge/
     content_decisions.py fresh snapshot/passage/observation gates, no source fact promotion
     intake_models.py strict snapshot-bound answers, null-only templates and pending response records
     intake.py      fresh question/answer inspection without source writes, extraction or promotion
+    intake_decision_models.py independent exact-answer source review choices and attestations
+    intake_decisions.py fresh answer/snapshot/observation gates, no claim eligibility or promotion
     wording.py      source-bound provider proposals, minimized inputs, exact slots and fresh review
     benchmark.py    fixed synthetic wording replay/live harness, no automatic quality verdicts
 tests/
@@ -342,6 +344,19 @@ The offline CLI requires six explicit paths plus confirmation and paired optiona
 Input/full indented output is bounded to 1 MiB, with no partial JSON, provider, writer, extraction,
 profile promotion, decision/assembly transfer or rendering. Source and approval contracts are
 unchanged. See `docs/SOURCE_INTAKE.md` and ADR-027.
+
+`resume.apply_intake_source_decisions` rebuilds current intake from six originals and explicit
+answers, requiring five exact source/answer/decision flags. A separate v1 decision file binds all
+current source/question identities, the whole compact answer bundle and each individual answer.
+Unique submitted questions take accept-as-source, reject or needs-revision choices with reasons
+and exact current per-question observation acknowledgements. Only answered text can be accepted;
+nonanswers/missing/revision choices stay unresolved, rejections retain text and conflicts block
+acceptance. Whole exact text/qualifiers remain unchanged in the original unverified pending review,
+with separate applied attestations and no inferred fact fields. Empty sets never pass. Optional
+`review-intake --decisions` needs paired independent confirmation and explicit confirmed answers;
+ordinary inspection remains unchanged. Full private output/input is bounded to 1 MiB; no profile
+write, claim eligibility, evidence promotion, cross-scope transfer, assembly clearance or rendering.
+See `docs/INTAKE_SOURCE_DECISIONS.md` and ADR-028.
 
 `resume.benchmark` preflights a fixed fictional six-case/seven-bullet corpus and invokes the same
 wording engine. Source-seed replay is the default, independent-response replay is explicit, and

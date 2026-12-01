@@ -386,6 +386,42 @@ jobs:
           assert intake["review"] == result  # answers cannot modify existing source inspection
           assert not intake["profile_write_authorized"] and not intake["rendering_authorized"]
           assert "alex@example.com" not in process.stdout
+          def source_choices(report):
+              bindings = {k: v for k, v in report["answer_template"].items() if k != "answers"}
+              return {**bindings, "decision_version": "intake-source-decisions-v1",
+                  "answers_model_sha256": report["answers_model_sha256"], "responses": [{
+                      "source_ref": r["source_ref"], "question_index": r["question_index"],
+                      "answer_sha256": r["answer_sha256"], "decision": "accept_as_source",
+                      "reason": "Synthetic source review only; not claim eligibility.",
+                      "acknowledged_findings": [f for f in report["findings"]
+                          if f["source_ref"] == r["source_ref"]
+                          and f["question_index"] == r["question_index"]]}
+                      for r in report["responses"] if r["response_received"]]}
+          Path("intake-source-decisions.json").write_text(json.dumps(source_choices(intake)))
+          source_options = ["--answers", "intake-answers.json", "--confirm-answers",
+                            "--decisions", "intake-source-decisions.json", "--confirm-decisions"]
+          process = subprocess.run(intake_args + source_options,
+              capture_output=True, text=True, check=False, timeout=10)
+          assert process.returncode == 3, process.stderr
+          source_review = json.loads(process.stdout)
+          assert source_review["status"] == "needs_review"  # uncertain stays unresolved
+          assert source_review["responses"][1]["review_status"] == "pending_source_review"
+          answers["answers"][1].update(disposition="answered", text="Supervised class prototype only.")
+          Path("intake-answers.json").write_text(json.dumps(answers))
+          process = subprocess.run(intake_args + source_options[:3],
+              capture_output=True, text=True, check=False, timeout=10)
+          assert process.returncode == 0, process.stderr
+          intake = json.loads(process.stdout)
+          Path("intake-source-decisions.json").write_text(json.dumps(source_choices(intake)))
+          process = subprocess.run(intake_args + source_options,
+              capture_output=True, text=True, check=False, timeout=10)
+          assert process.returncode == 0, process.stderr
+          source_review = json.loads(process.stdout)
+          assert source_review["status"] == "source_statements_reviewed_by_user"
+          assert source_review["review"] == intake
+          assert not source_review["claim_use_authorized"]
+          assert not source_review["profile_write_authorized"] and not source_review["rendering_authorized"]
+          assert all(not r["verified"] for r in source_review["review"]["responses"])
           def content_choices(report):
               doc = report["document"]
               return {"schema_version": 1, "decision_version": "section-content-decisions-v1",

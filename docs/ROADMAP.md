@@ -219,8 +219,14 @@ refusal as unverified pending source review. Missing/empty questions stay unansw
 dominate and completed collection is not approval. No source writes/promotion, accomplishment
 creation, decision transfer or assembly-blocker clearance. See `docs/SOURCE_INTAKE.md` and ADR-027.
 
-**Next:** separate pending-source review/promotion contract before new answers can become evidence;
-before-edit requirement gap reports and proposed change/omission reports follow separately.
+Implemented in 0.23.0: independently confirmed exact-answer source review decisions bound to current
+source/question/answer snapshots, with accept-as-source/reject/revise choices and per-question
+observations. Nonanswers and missing/revision choices stay unresolved, rejected text stays visible,
+conflicts block acceptance and empty sets never pass. Original answers stay unverified/pending;
+no claim eligibility, profile write/promotion or assembly clearance. See `docs/INTAKE_SOURCE_DECISIONS.md`.
+
+**Next:** explicit source-preparation proposals/parent mapping and separate promotion authorization
+before reviewed statements can become profile evidence; before-edit gap/change reports follow separately.
 Keep the conservative wording default; semantic proof, full-resume approval, rendering and ranking
 remain unimplemented. No implicit research/live run, PDF import or model setup.
 

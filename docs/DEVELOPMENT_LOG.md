@@ -1182,3 +1182,59 @@
   before-edit gap and proposed change/omission reports follow separately. Semantic proof, full-resume
   publication approval, rendering/PDF/layout, automatic ranking, history and cloud inference remain
   unimplemented. Collection confirmation is not a factual attestation or permission to use claims.
+
+## Session 029 — Independently confirmed exact-answer source-statement review
+
+- User confirmed guided pending intake was merged and authorized the next slice. Fetched merged
+  `main` at `cd8a80f`, fast-forwarded local main and created `feat/intake-source-decisions` from a
+  clean tree. Prior `72534ee` hosted Python 3.12/3.13 CI passed. No private profile, answer, draft,
+  decision or receipt was read, approved, promoted or migrated; no provider/runtime/model activation,
+  research, PDF import or frozen evaluation rerun was performed.
+- Added strict frozen v1 `IntakeSourceDecisions`, binding decision/intake/content policies, current
+  plan/wording/content-selection/document identities, whole compact answer bundle and per-answer
+  identities. Unique current submitted source/question pairs take accept-as-source, reject or
+  needs-revision choices, nonblank reasons and exact current question-level finding acknowledgements.
+  Unknown/stale/cross-question/duplicate refs, replacement text and self-verified fields fail safely.
+- Added `apply_intake_source_decisions` requiring six originals/current explicit draft/selections,
+  explicit submitted answers and five exact source/answer/decision flags. Freshly reconstruct intake,
+  preserve complete original context/findings/text unchanged and emit separate source-question-ordered
+  applied choices/reasons/observations. Decision order cannot reorder text; answer bundle edits or
+  reordering invalidate earlier choices, with additional per-answer hash checks against transference.
+- Acceptance attests only to the entire exact answered text, with qualifiers intact, not truth or
+  claim eligibility. Uncertainty/non-applicability/refusal remain unresolved even with context text
+  and all observations acknowledged. Missing answers/choices and revision requests stay pending;
+  rejection preserves content; conflicts block acceptance and dominate collective status while
+  retaining explicit rejections/revision requests. Empty sets never pass by vacuity. Only wholly
+  accepted nonempty current questions yield `source_statements_reviewed_by_user`.
+- Original answers stay unverified pending source review and templates blank. Scope is source
+  statements only; profile-write, claim-use and rendering authorization remain false. No extraction,
+  parent mapping, accomplishment creation, source promotion, completion inference, independent truth,
+  cross-scope approval transfer or assembly-blocker clearance is implemented or implied.
+- Extended only `review-intake` with distinct `--decisions`/`--confirm-decisions`, requiring explicit
+  separately confirmed answers and existing source-review confirmation. All option gates precede
+  source reads and both JSON formats validate before profile access. Decision mode exits 0 only
+  for wholly reviewed statements; 3 retains pending/revision/rejected/blocked reports; 1 rejects
+  invalid/stale/excessive input/output without JSON; 2 rejects usage. Ordinary intake is unchanged.
+- Kept strict JSON/API revalidation, 1 MiB input/full default indented output and 32-level JSON bounds,
+  at most 1,024 choices, 8,192-character nonblank reasons and one current finding per question. Errors
+  omit private values; output never truncates text/reasons or silently grants partial success.
+- Added synthetic unit/installed-CLI tests for exact scope/text retention, all decision/nonanswer/
+  missing/empty/conflicted outcomes, five exact confirmations, source/answer/hash/finding/reference
+  gates, malformed/self-promoting/bounded inputs, immutable/privacy/offline/read-only behavior and
+  unchanged independent content decisions/assembly blockers. CI runtime-wheel smoke now checks
+  acknowledged uncertainty stays pending, then fresh exact answered statements can receive source
+  attestations without profile writes or claim eligibility.
+- Added `docs/INTAKE_SOURCE_DECISIONS.md`/ADR-028 and updated actual-status/context/related guides.
+  Application 0.23.0; dependencies, original source/intake/wording/metadata/content/assembly/provider
+  contracts and frozen corpora/protocols/results are unchanged. Local Python 3.12.3: all 1,664 tests
+  passed with GitHub-like colors and 99.97% branch-aware coverage; Ruff lint/format, strict mypy
+  (100 files), dependency checks and source/wheel builds passed. Fresh locked editable/runtime-only
+  installations, all 1,664 tests against the installed wheel outside the repository (99.97% coverage)
+  and the exact CI runtime-wheel smoke passed. Reviewed all 20 staged public files and both
+  distributions' paths/content/secret patterns; private/runtime data is excluded, package sources
+  match staging, protected contracts are unchanged and historical log append-only. Hosted outcomes
+  are checked after push, not inferred from local success.
+- Next: explicit source-preparation proposals/parent mapping and separate promotion authorization
+  before reviewed answers can become profile evidence. Before-edit gap/change reports remain separate;
+  semantic proof, full-resume publication, rendering/layout/PDF, ranking, history and cloud inference
+  remain unimplemented. A source review receipt is not a verified accomplishment or claim permission.

@@ -638,3 +638,32 @@ and invoke no provider. No new dependency, source/profile migration, accomplishm
 decision transfer, assembly integration/blocker clearance, research or rendering authority. Existing
 contracts/frozen evaluations remain intact. Separate source review/promotion is required before any
 new answer can become claim evidence; it is not implemented here. See `docs/SOURCE_INTAKE.md`.
+
+## ADR-028 — Exact-answer source review is separate from promotion and evidence eligibility
+
+**Status:** Implemented in 0.23.0, offline only.
+
+Add independent unsigned source-statement decisions rather than treating answer submission as
+verification or letting content/wording approval authorize biography changes. Rebuild current intake
+from six originals, explicit current draft/selections and submitted answers with five exact review/
+answer/decision flags. Bind decision/intake/content policies, current plan/wording/selection/document,
+whole compact answer bundle and each individual answer. Unique selected submitted questions take
+accept-as-source/reject/needs-revision choices, nonblank reasons and exact per-question observations.
+Unknown/stale/cross-question records and replacement/self-verified facts fail safely.
+
+Acceptance attests to the entire exact answered text, preserving all qualifiers, not independently
+verified truth or semantic claim support. Nonanswers cannot be accepted even with nonblank context
+and all observations acknowledged. Missing choices/answers, revision requests and empty sets stay
+unresolved. Rejection preserves text/context; plan conflicts dominate and block acceptance while
+retaining rejections/revision requests. Only a nonempty wholly accepted current question set gets
+source_statements_reviewed_by_user; original responses stay unverified pending records throughout.
+
+Extend only `review-intake` with distinct decisions and independent confirmation requiring explicit
+confirmed answers. Preserve ordinary intake/template behavior. Revalidate API/strict JSON inputs,
+bound input/full default output to 1 MiB, 1,024 records, 8,192-character reasons and one current
+observation per question. Fail without raw private values, truncation or partial JSON. Preserve full
+inspection/context once plus separate applied choices/reasons/observations. Claim use, profile writes
+and rendering remain explicitly false; no extraction, parent mapping, accomplishment creation,
+source promotion, cross-scope approval or assembly integration. A source-preparation/mapping and
+promotion contract is still needed before reviewed answers become profile evidence. No new provider,
+dependency, migration, research or frozen evaluation rerun. See `docs/INTAKE_SOURCE_DECISIONS.md`.

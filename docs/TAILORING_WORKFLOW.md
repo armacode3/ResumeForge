@@ -22,9 +22,12 @@ selection, layout and compilation. Profile/job/PDF/model content is untrusted da
   fact promotion or attendance/proficiency proof. In 0.22.0, `review-intake` prepares null-only answer
   templates and inspects separately confirmed snapshot-bound responses as unverified pending text,
   including uncertainty/non-applicability/refusal. No source write/promotion, approval transfer or
-  assembly-blocker clearance is added; separate source review/promotion remains future work;
+  assembly-blocker clearance is added. In 0.23.0, separately confirmed exact-answer source decisions
+  permit acceptance/rejection/revision without verified-fact/claim eligibility. Nonanswers stay
+  unresolved; explicit source preparation/mapping and promotion remain future work;
   see [SECTION_CONTENT_REVIEW.md](SECTION_CONTENT_REVIEW.md) and
-  [SECTION_CONTENT_DECISIONS.md](SECTION_CONTENT_DECISIONS.md) and [SOURCE_INTAKE.md](SOURCE_INTAKE.md).
+  [SECTION_CONTENT_DECISIONS.md](SECTION_CONTENT_DECISIONS.md), [SOURCE_INTAKE.md](SOURCE_INTAKE.md)
+  and [INTAKE_SOURCE_DECISIONS.md](INTAKE_SOURCE_DECISIONS.md).
 
 ## Before editing a resume
 

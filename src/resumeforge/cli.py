@@ -27,17 +27,21 @@ from resumeforge.providers.ollama import (
     DEFAULT_TIMEOUT,
 )
 from resumeforge.resume import (
+    IntakeSourceDecisionResult,
     MetadataDecisionResult,
     MetadataReview,
     ResumeError,
     ResumeReview,
     ReviewDecisionResult,
     ReviewWorksheet,
+    SourceIntakeReview,
+    apply_intake_source_decisions,
     apply_metadata_decisions,
     apply_review_decisions,
     apply_section_content_decisions,
     assemble_resume,
     build_review_worksheet,
+    load_intake_source_decisions,
     load_metadata_decisions,
     load_metadata_selection,
     load_resume_document,
@@ -832,6 +836,18 @@ def review_intake_command(
             help="Confirm these exact submitted responses, not factual approval.",
         ),
     ] = False,
+    decisions: Annotated[
+        Path | None,
+        typer.Option(
+            "--decisions", help="Separate source-statement decisions for these exact answers."
+        ),
+    ] = None,
+    confirm_decisions: Annotated[
+        bool,
+        typer.Option(
+            "--confirm-decisions", help="Confirm source review, not verified facts or claim use."
+        ),
+    ] = False,
     confirm_review: Annotated[
         bool,
         typer.Option(
@@ -846,6 +862,10 @@ def review_intake_command(
         )
     if (answers is not None) != confirm_answers:
         raise typer.BadParameter("Pair --answers with separate --confirm-answers.")
+    if (decisions is not None) != confirm_decisions or (decisions is not None and answers is None):
+        raise typer.BadParameter(
+            "Source decisions require --answers and separate --confirm-decisions."
+        )
     try:
         document = load_job(job)
         analysis = analyze_job(document, FakeProvider.from_file(requirements))
@@ -853,20 +873,40 @@ def review_intake_command(
         proposed = load_resume_document(draft)
         content_choices = load_section_content_selection(content_selection)
         supplied_answers = load_source_intake_answers(answers) if answers else None
+        supplied_decisions = load_intake_source_decisions(decisions) if decisions else None
         candidate = load_profile(profile)
-        result = review_source_intake(
-            candidate.profile,
-            document,
-            analysis.requirements,
-            choices,
-            proposed,
-            content_choices,
-            answers=supplied_answers,
-            requirements_reviewed=True,
-            selection_reviewed=True,
-            content_selection_reviewed=True,
-            answers_confirmed=confirm_answers,
-        )
+        result: SourceIntakeReview | IntakeSourceDecisionResult
+        if supplied_decisions is not None:
+            assert supplied_answers is not None  # Paired inputs were checked before I/O.
+            result = apply_intake_source_decisions(
+                candidate.profile,
+                document,
+                analysis.requirements,
+                choices,
+                proposed,
+                content_choices,
+                supplied_answers,
+                supplied_decisions,
+                requirements_reviewed=True,
+                selection_reviewed=True,
+                content_selection_reviewed=True,
+                answers_confirmed=True,
+                decisions_confirmed=True,
+            )
+        else:
+            result = review_source_intake(
+                candidate.profile,
+                document,
+                analysis.requirements,
+                choices,
+                proposed,
+                content_choices,
+                answers=supplied_answers,
+                requirements_reviewed=True,
+                selection_reviewed=True,
+                content_selection_reviewed=True,
+                answers_confirmed=confirm_answers,
+            )
     except (ProfileError, InputError, JobAnalysisError, PlanningError, ResumeError) as error:
         typer.echo(f"Source intake review failed:\n{error}", err=True)
         raise typer.Exit(code=1) from None
@@ -875,5 +915,7 @@ def review_intake_command(
         err=True,
     )
     typer.echo(result.model_dump_json(indent=2))
-    if result.status == "blocked_by_plan":
+    if result.status == "blocked_by_plan" or (
+        decisions is not None and result.status != "source_statements_reviewed_by_user"
+    ):
         raise typer.Exit(code=3)

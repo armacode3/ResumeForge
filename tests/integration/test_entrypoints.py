@@ -67,6 +67,8 @@ def test_installed_entrypoints_are_read_only(entrypoint: str, tmp_path: Path) ->
                 "--content-selection",
                 "--answers",
                 "--confirm-answers",
+                "--decisions",
+                "--confirm-decisions",
                 "--confirm-review",
             ],
         ),
