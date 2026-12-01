@@ -149,6 +149,8 @@ confirmation; absent optional inputs require exact false flags. Safe failures ra
 (file reads can raise `InputError`). No automatic approval migration or source promotion.
 
 Separate [SOURCE_INTAKE.md](SOURCE_INTAKE.md) now covers guided pending answers; these never supply
-decision passages, promote evidence or clear assembly blockers. Pending-source review/promotion,
-before-edit requirement gap and proposed change/omission reports remain future separate slices.
+decision passages, promote evidence or clear assembly blockers. Independent exact-answer source
+review is now documented in [INTAKE_SOURCE_DECISIONS.md](INTAKE_SOURCE_DECISIONS.md); it cannot grant
+content approvals or claim eligibility. Source preparation/promotion, before-edit requirement gap
+and proposed change/omission reports remain future separate slices.
 Research/PDF/ranking/rendering remain separate.

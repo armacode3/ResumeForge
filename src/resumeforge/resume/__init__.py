@@ -25,6 +25,15 @@ from resumeforge.resume.intake import (
     parse_source_intake_answers,
     review_source_intake,
 )
+from resumeforge.resume.intake_decision_models import (
+    IntakeSourceDecisionResult,
+    IntakeSourceDecisions,
+)
+from resumeforge.resume.intake_decisions import (
+    apply_intake_source_decisions,
+    load_intake_source_decisions,
+    parse_intake_source_decisions,
+)
 from resumeforge.resume.intake_models import SourceIntakeAnswers, SourceIntakeReview
 from resumeforge.resume.metadata import (
     load_metadata_selection,
@@ -64,6 +73,8 @@ from resumeforge.resume.worksheet import build_review_worksheet
 
 __all__ = [
     "AssemblyResult",
+    "IntakeSourceDecisionResult",
+    "IntakeSourceDecisions",
     "MetadataDecisionResult",
     "MetadataDecisions",
     "MetadataDocument",
@@ -84,11 +95,13 @@ __all__ = [
     "StructuredResume",
     "WordingResponse",
     "WordingResult",
+    "apply_intake_source_decisions",
     "apply_metadata_decisions",
     "apply_review_decisions",
     "apply_section_content_decisions",
     "assemble_resume",
     "build_review_worksheet",
+    "load_intake_source_decisions",
     "load_metadata_decisions",
     "load_metadata_selection",
     "load_resume_document",
@@ -96,6 +109,7 @@ __all__ = [
     "load_section_content_decisions",
     "load_section_content_selection",
     "load_source_intake_answers",
+    "parse_intake_source_decisions",
     "parse_metadata_decisions",
     "parse_metadata_selection",
     "parse_resume_document",

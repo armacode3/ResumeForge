@@ -102,8 +102,18 @@ exact text and uncertainty/non-applicability/refusal as unverified pending sourc
 extraction, source write/promotion, accomplishment creation, decision/assembly transfer or blocker
 clearance. Templates stay blank after submission, missing/empty questions stay unanswered, complete
 collection is not approval and plan conflicts dominate. Keep full output private/bounded, original
-contracts unchanged and rendering/profile writes false. Next: separate pending-source review/promotion
-contract before answers can become evidence; gap/change reports follow separately, not implicit inference.
+contracts unchanged and rendering/profile writes false. Separate source decisions are described below;
+gap/change reports remain future slices, not implicit inference.
+Independent `review-intake --decisions ... --confirm-decisions` now records exact-answer source
+attestations; read `docs/INTAKE_SOURCE_DECISIONS.md`. Require originals, explicit confirmed answers,
+five exact API flags, current policy/source/answer-bundle/per-answer bindings and unique submitted
+questions. Accept only answered text with current observation review; nonanswers/missing/revision
+stay unresolved, rejected text stays visible, plan conflicts block acceptance and empty sets never
+pass. Keep original responses unverified/pending and templates blank. Source acceptance grants no
+claim eligibility, profile write/promotion, parent mapping, cross-scope approval or assembly clearance;
+all authority flags remain false and output private/bounded. Existing contracts/frozen evaluations
+stay unchanged. Next: explicit source-preparation proposals/parent mapping and separate promotion
+authorization before reviewed statements can become profile evidence, not automatic inference.
 Omitted states stay unknown; version-1 profile/draft files need no rewrite (not old decisions).
 Read `docs/MATCHING.md` for the
 retrieval boundary.

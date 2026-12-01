@@ -119,6 +119,10 @@ tailoring boundaries and intake/gap/change-report stages are recorded in
 optionally inspects a separately confirmed snapshot-bound answer file. Exact responses, uncertainty
 and refusals remain unverified pending source text; no profile is written, facts promoted or assembly
 blockers cleared. See [docs/SOURCE_INTAKE.md](docs/SOURCE_INTAKE.md). Completing collection is not approval.
+Separate `--decisions`/`--confirm-decisions` can now attest to exact answered source statements,
+reject them or request revision. Uncertainty/nonanswers stay unresolved, originals remain unverified,
+and no acceptance grants claim use or profile edits. See
+[docs/INTAKE_SOURCE_DECISIONS.md](docs/INTAKE_SOURCE_DECISIONS.md).
 
 **End-to-end resume generation is not implemented.** There is no cloud provider, relevance-ranking engine,
 database, template renderer, PDF compiler, API, or browser extension yet.

@@ -269,9 +269,7 @@ def test_submitted_answers_never_clear_assembly_blockers(
     assert not report["rendering_authorized"]
 
 
-@pytest.mark.parametrize(
-    "option", ["--provider", "--model", "--decisions", "--confirm-decisions", "--write-profile"]
-)
+@pytest.mark.parametrize("option", ["--provider", "--model", "--write-profile"])
 def test_no_inference_approval_or_writer_options(intake_args: list[str], option: str) -> None:
     result = runner.invoke(app, [*intake_args, option])
     assert result.exit_code == 2

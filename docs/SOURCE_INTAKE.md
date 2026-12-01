@@ -112,7 +112,9 @@ Zero is not approval. API exports from `resumeforge.resume`: `SourceIntakeAnswer
 and content-selection review flags. Supplied answers need exact-true `answers_confirmed`; absent
 answers require exact false. Safe failures raise `ResumeError`; file reads may raise `InputError`.
 
-Next: separate pending-source review/promotion contract before any answer can become claim evidence;
-before-edit gap and proposed change/omission reports remain separate future slices. Existing profile,
+Separate [INTAKE_SOURCE_DECISIONS.md](INTAKE_SOURCE_DECISIONS.md) now records exact-answer user
+source review with independent decision confirmation; it grants no claim eligibility/profile edits.
+Explicit source preparation/mapping and promotion before answers become evidence, before-edit gap
+and proposed change/omission reports remain future separate slices. Existing profile,
 draft, content inspection/decisions, bullet/metadata/assembly policies and provider/frozen evaluation
 contracts are unchanged. No automatic source migration, semantic proof or rendering is implemented.
