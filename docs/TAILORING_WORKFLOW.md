@@ -19,9 +19,12 @@ selection, layout and compilation. Profile/job/PDF/model content is untrusted da
 - In 0.20.0, explicit **existing** skill/coursework source selection, cited current-plan contexts
   and neutral review questions are implemented by `review-content`. In 0.21.0, separate skill-usage/
   course-name user decisions and deliberate assembly integration are available, without source
-  fact promotion or attendance/proficiency proof. Answer capture/source intake is still unimplemented;
+  fact promotion or attendance/proficiency proof. In 0.22.0, `review-intake` prepares null-only answer
+  templates and inspects separately confirmed snapshot-bound responses as unverified pending text,
+  including uncertainty/non-applicability/refusal. No source write/promotion, approval transfer or
+  assembly-blocker clearance is added; separate source review/promotion remains future work;
   see [SECTION_CONTENT_REVIEW.md](SECTION_CONTENT_REVIEW.md) and
-  [SECTION_CONTENT_DECISIONS.md](SECTION_CONTENT_DECISIONS.md).
+  [SECTION_CONTENT_DECISIONS.md](SECTION_CONTENT_DECISIONS.md) and [SOURCE_INTAKE.md](SOURCE_INTAKE.md).
 
 ## Before editing a resume
 

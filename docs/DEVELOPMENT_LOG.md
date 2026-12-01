@@ -1131,3 +1131,54 @@
   guided new-answer source intake as pending review, followed by before-edit gap and proposed change/
   omission reports. No semantic proof, full-resume/publication approval, PDF/layout/rendering,
   automatic ranking, history, cloud inference or live evaluation rerun.
+
+## Session 028 — Guided snapshot-bound answers remain pending source review
+
+- User confirmed scoped content decisions/assembly v2 were merged and authorized the next slice.
+  Fetched merged `main` at `e74063d`, fast-forwarded local main and created
+  `feat/pending-source-intake` from a clean tree. Prior `de46d9c` hosted Python 3.12/3.13 CI passed.
+  No private profile, answers, drafts, decisions or receipts were read, promoted or migrated;
+  no inference, research, model/runtime setup or frozen evaluation rerun was performed.
+- Added strict frozen v1 answer input bound to current intake/content policies and exact plan,
+  wording, content-selection and source/question-document identities. Unique selected source refs
+  and zero-based question indices accept answered, uncertain, not-applicable and declined choices.
+  Answered requires nonblank text; the other dispositions permit explicit null or nonblank context.
+  Reject stale/duplicate/unknown refs, replacement questions, self-approval fields and malformed input.
+- Added `review_source_intake` requiring six originals/current explicit draft/selection and three
+  exact review flags, plus independently paired exact answer confirmation. Freshly rebuild existing
+  content/wording/plan inspection, retain its original context/findings unchanged and keep response
+  order by source questions. No prior report/approval supplies authority or prefilled answers.
+- Emit a null-only template with current bindings/refs, even after submitted answers. Users extract
+  and deliberately complete/remove records; untouched nonempty templates and whole envelopes fail
+  as input. Preserve exact validated text/whitespace/Unicode as unverified pending source review,
+  with receipt presence and individual policy/document/answer hashes independent of input order.
+  No metrics, dates, ownership, skill usage or course completion are extracted or inferred.
+- Missing/empty questions stay `needs_user_answers`; complete explicit dispositions mean only
+  `pending_source_review`, including uncertainty/non-applicability/refusal. Plan conflicts dominate
+  as `blocked_by_plan`. Finite missing/nonanswer findings never prove absent experience or job fit.
+  All responses remain `verified: false`; profile-write/rendering authority stays false. No profile
+  write, accomplishment creation, fact promotion, decision transfer or assembly-blocker clearance.
+- Added offline read-only `review-intake`: six explicit paths plus `--confirm-review`; optional
+  `--answers` and separate `--confirm-answers` must be paired before input reads, and answer format
+  validates before profile access. Exit 0 is unconflicted pending collection only; 3 emits blocked
+  plans; 1 rejects invalid/stale/oversized input/output with no JSON; 2 rejects usage/confirmation.
+  Strict JSON/API revalidation retains 1 MiB input/full default indented output caps, 32-level JSON
+  depth, at most 1,024 answers and 8,192 characters per non-null text, without truncation/private errors.
+- Added synthetic unit/installed-CLI checks for blank-only templates, exact text/provenance/order,
+  partial/nonanswers/empty/conflicted states, stale snapshots/policies, exact confirmation/read gates,
+  malformed/self-approving/oversized input, immutable/private/offline/read-only behavior and unchanged
+  content decisions/assembly blockers. Extended exact CI runtime-wheel smoke with blank rejection,
+  confirmed pending answers and uncertainty while preserving existing independent decision gates.
+- Added `docs/SOURCE_INTAKE.md`/ADR-027 and updated actual-status/context/related guides. Application
+  is 0.22.0, with no dependency or existing profile/draft/content/bullet/metadata/assembly/provider
+  contract changes. Local Python 3.12.3: all 1,577 tests passed with GitHub-like colors and 99.97%
+  branch-aware coverage; Ruff lint/format, strict mypy (96 files), dependency checks and source/wheel
+  builds passed. Fresh locked editable/runtime-only installs, all 1,577 tests against the installed
+  wheel outside the repository and the exact CI runtime-wheel smoke passed. Reviewed all 20 staged
+  public files and both distributions' paths/content/secret patterns; private/runtime data is
+  excluded, package sources match staging, protected contracts are unchanged and historical log
+  append-only. Hosted outcomes are checked after push, not inferred from local success.
+- Next: separate pending-source review/promotion contract before new answers can become evidence;
+  before-edit gap and proposed change/omission reports follow separately. Semantic proof, full-resume
+  publication approval, rendering/PDF/layout, automatic ranking, history and cloud inference remain
+  unimplemented. Collection confirmation is not a factual attestation or permission to use claims.

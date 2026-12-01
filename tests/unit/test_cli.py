@@ -27,6 +27,7 @@ def test_help_describes_only_implemented_commands(option: str) -> None:
     assert "review-metadata" in help_text
     assert "assemble-resume" in help_text
     assert "review-content" in help_text
+    assert "review-intake" in help_text
     assert "--version" in help_text
     assert "generate" not in help_text
 

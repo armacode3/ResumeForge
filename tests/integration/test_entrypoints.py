@@ -60,6 +60,17 @@ def test_installed_entrypoints_are_read_only(entrypoint: str, tmp_path: Path) ->
         ),
         (["suggest-wording", "--help"], ["--provider", "--confirm-local-data", "--objective"]),
         (
+            ["review-intake", "--help"],
+            [
+                "--profile",
+                "--draft",
+                "--content-selection",
+                "--answers",
+                "--confirm-answers",
+                "--confirm-review",
+            ],
+        ),
+        (
             ["review-content", "--help"],
             [
                 "--profile",

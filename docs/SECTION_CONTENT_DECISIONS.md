@@ -148,5 +148,7 @@ exact `content_selection_reviewed` for supplied content selection and independen
 confirmation; absent optional inputs require exact false flags. Safe failures raise `ResumeError`
 (file reads can raise `InputError`). No automatic approval migration or source promotion.
 
-Next: guided new-answer source intake as pending review, followed separately by before-edit
-requirement gap and proposed change/omission reports. Research/PDF/ranking/rendering remain separate.
+Separate [SOURCE_INTAKE.md](SOURCE_INTAKE.md) now covers guided pending answers; these never supply
+decision passages, promote evidence or clear assembly blockers. Pending-source review/promotion,
+before-edit requirement gap and proposed change/omission reports remain future separate slices.
+Research/PDF/ranking/rendering remain separate.
