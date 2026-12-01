@@ -20,6 +20,12 @@ from resumeforge.resume.documents import (
     parse_wording_response,
 )
 from resumeforge.resume.engine import review_resume
+from resumeforge.resume.intake import (
+    load_source_intake_answers,
+    parse_source_intake_answers,
+    review_source_intake,
+)
+from resumeforge.resume.intake_models import SourceIntakeAnswers, SourceIntakeReview
 from resumeforge.resume.metadata import (
     load_metadata_selection,
     parse_metadata_selection,
@@ -73,6 +79,8 @@ __all__ = [
     "SectionContentDecisions",
     "SectionContentReview",
     "SectionContentSelection",
+    "SourceIntakeAnswers",
+    "SourceIntakeReview",
     "StructuredResume",
     "WordingResponse",
     "WordingResult",
@@ -87,15 +95,18 @@ __all__ = [
     "load_review_decisions",
     "load_section_content_decisions",
     "load_section_content_selection",
+    "load_source_intake_answers",
     "parse_metadata_decisions",
     "parse_metadata_selection",
     "parse_resume_document",
     "parse_review_decisions",
     "parse_section_content_decisions",
     "parse_section_content_selection",
+    "parse_source_intake_answers",
     "parse_wording_response",
     "review_metadata",
     "review_resume",
     "review_section_content",
+    "review_source_intake",
     "suggest_wording",
 ]

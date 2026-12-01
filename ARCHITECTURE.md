@@ -67,6 +67,8 @@ src/resumeforge/
     section_content.py pending source copies, selected accomplishment context and review questions
     content_decision_models.py separate bounded skill-usage/course-name user attestations
     content_decisions.py fresh snapshot/passage/observation gates, no source fact promotion
+    intake_models.py strict snapshot-bound answers, null-only templates and pending response records
+    intake.py      fresh question/answer inspection without source writes, extraction or promotion
     wording.py      source-bound provider proposals, minimized inputs, exact slots and fresh review
     benchmark.py    fixed synthetic wording replay/live harness, no automatic quality verdicts
 tests/
@@ -326,6 +328,20 @@ empty or unreviewed/rejected content stays unresolved; only those finite content
 Original profile/draft/provider/metadata/bullet/content-inspection contracts stay unchanged; no old
 assembly receipt is loaded or upgraded. All full output remains bounded/private, no new facts are
 promoted, and rendering stays false. See `docs/SECTION_CONTENT_DECISIONS.md` and ADR-026.
+
+`resume.review_source_intake` rebuilds current selected-content inspection from six original inputs
+and three exact review flags. Optional strict v1 answers require independent exact confirmation,
+current intake/content policies and matching plan/wording/selection/document identities. Unique
+source/question refs accept answered, uncertain, not-applicable or declined responses; nonblank
+answered text is required, other dispositions permit null. All exact text stays unverified pending
+source review, with per-answer provenance hashes and explicit missing/nonanswer observations.
+Source-question order and all original findings/context remain intact; emitted templates always
+have null choices/text, never copied responses or prior attestations. Empty/missing questions stay
+unanswered; complete collection is pending_source_review, not approval; plan conflicts dominate.
+The offline CLI requires six explicit paths plus confirmation and paired optional answers/confirmation.
+Input/full indented output is bounded to 1 MiB, with no partial JSON, provider, writer, extraction,
+profile promotion, decision/assembly transfer or rendering. Source and approval contracts are
+unchanged. See `docs/SOURCE_INTAKE.md` and ADR-027.
 
 `resume.benchmark` preflights a fixed fictional six-case/seven-bullet corpus and invokes the same
 wording engine. Source-seed replay is the default, independent-response replay is explicit, and

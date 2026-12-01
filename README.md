@@ -112,8 +112,13 @@ source passages; coursework is recorded-name-only, not attendance/completion/pro
 and `--confirm-content-decisions`; assembly output/readiness is now v2 and rendering stays false.
 See [docs/SECTION_CONTENT_DECISIONS.md](docs/SECTION_CONTENT_DECISIONS.md) and
 [docs/SECTION_CONTENT_REVIEW.md](docs/SECTION_CONTENT_REVIEW.md). The adopted evidence-first
-tailoring boundaries and planned intake/gap/change-report stages are recorded in
+tailoring boundaries and intake/gap/change-report stages are recorded in
 [docs/TAILORING_WORKFLOW.md](docs/TAILORING_WORKFLOW.md).
+
+`review-intake` now prepares a blank answer template for current selected-content questions and
+optionally inspects a separately confirmed snapshot-bound answer file. Exact responses, uncertainty
+and refusals remain unverified pending source text; no profile is written, facts promoted or assembly
+blockers cleared. See [docs/SOURCE_INTAKE.md](docs/SOURCE_INTAKE.md). Completing collection is not approval.
 
 **End-to-end resume generation is not implemented.** There is no cloud provider, relevance-ranking engine,
 database, template renderer, PDF compiler, API, or browser extension yet.

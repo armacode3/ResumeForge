@@ -355,6 +355,37 @@ jobs:
                      for s in result["document"]["sections"] for i in s["items"])
           assert "alex@example.com" not in process.stdout
           pending_content_args = content_args.copy()
+          intake_args = content_args.copy()
+          intake_args[3] = "review-intake"
+          process = subprocess.run(intake_args, capture_output=True, text=True,
+                                   check=False, timeout=10)
+          assert process.returncode == 0, process.stderr
+          intake = json.loads(process.stdout)
+          assert intake["status"] == "needs_user_answers" and len(intake["responses"]) == 6
+          assert intake["review"] == result
+          answers = intake["answer_template"]
+          assert all(a["disposition"] is a["text"] is None for a in answers["answers"])
+          Path("intake-answers.json").write_text(json.dumps(answers))
+          process = subprocess.run(intake_args + ["--answers", "intake-answers.json",
+              "--confirm-answers"], capture_output=True, text=True, check=False, timeout=10)
+          assert process.returncode == 1 and process.stdout == ""  # blank is not user input
+          for answer in answers["answers"]:
+              answer.update(disposition="answered", text="Fictional class prototype; not verified.")
+          answers["answers"][1].update(disposition="uncertain", text=None)
+          Path("intake-answers.json").write_text(json.dumps(answers))
+          process = subprocess.run(intake_args + ["--answers", "intake-answers.json",
+              "--confirm-answers"], capture_output=True, text=True, check=False, timeout=10)
+          assert process.returncode == 0, process.stderr
+          intake = json.loads(process.stdout)
+          assert intake["status"] == "pending_source_review"
+          assert intake["findings"][0]["code"] == "uncertain_response"
+          assert all(r["response_received"] and not r["verified"] and r["answer_sha256"]
+                     and r["review_status"] == "pending_source_review" for r in intake["responses"])
+          assert all(a["disposition"] is a["text"] is None
+                     for a in intake["answer_template"]["answers"])
+          assert intake["review"] == result  # answers cannot modify existing source inspection
+          assert not intake["profile_write_authorized"] and not intake["rendering_authorized"]
+          assert "alex@example.com" not in process.stdout
           def content_choices(report):
               doc = report["document"]
               return {"schema_version": 1, "decision_version": "section-content-decisions-v1",

@@ -213,8 +213,14 @@ content and plan conflicts block approval. Deliberate optional assembly integrat
 pending content/findings and independent scopes under output schema/assembly/readiness v2, never
 full-resume/rendering approval. See `docs/SECTION_CONTENT_DECISIONS.md` and ADR-026.
 
-**Next:** guided new-answer source intake as pending review, followed separately by before-edit
-requirement gap reports and proposed change/omission reports under the adopted tailoring policy.
+Implemented in 0.22.0: offline `review-intake` with null-only templates and independently confirmed
+source/question-bound answers, preserving exact text and explicit uncertainty/non-applicability/
+refusal as unverified pending source review. Missing/empty questions stay unanswered; plan conflicts
+dominate and completed collection is not approval. No source writes/promotion, accomplishment
+creation, decision transfer or assembly-blocker clearance. See `docs/SOURCE_INTAKE.md` and ADR-027.
+
+**Next:** separate pending-source review/promotion contract before new answers can become evidence;
+before-edit requirement gap reports and proposed change/omission reports follow separately.
 Keep the conservative wording default; semantic proof, full-resume approval, rendering and ranking
 remain unimplemented. No implicit research/live run, PDF import or model setup.
 

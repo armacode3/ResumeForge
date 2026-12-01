@@ -93,7 +93,8 @@ Items follow explicit source-selection order within each section, with exact `so
 Questions have **no answers, chosen options, proficiency labels or confirmations**. They ask about
 personal usage/contribution/supervision and allow “not used” or uncertainty; course questions ask
 what the record means and what original source supports it. Do not fabricate an answer from a
-selected citation. Saving/reviewing new answers is a separate future source-intake workflow.
+selected citation. Separate [SOURCE_INTAKE.md](SOURCE_INTAKE.md) now covers pending new-answer
+collection, without source promotion or changes to these inspection/decision gates.
 
 Each cited context retains accomplishment/entry/section IDs, the **entire original statement**,
 recorded parent completion state, plan caveats and `literal_label_mention`. This nullable string
@@ -155,5 +156,6 @@ requirements_reviewed=True, selection_reviewed=True, content_selection_reviewed=
 
 Separately confirmed snapshot-bound content decisions and deliberate assembly integration now
 retain source questions/context and unresolved states; see `SECTION_CONTENT_DECISIONS.md`.
-New-answer intake, before-edit gap reports and proposed change/omission reports remain separate work;
+New-answer intake is a separate pending-only command; source promotion, before-edit gap reports and
+proposed change/omission reports remain future work;
 see [TAILORING_WORKFLOW.md](TAILORING_WORKFLOW.md). No research, new inference or PDF work is implied.

@@ -95,7 +95,15 @@ independently confirmed decisions. Preserve pending items/questions/context/find
 attestations; do not import receipts or transfer other scopes. Keep absent/empty/unreviewed/rejected
 content unresolved, output bounded/private and rendering false even for components_reviewed.
 Original source/bullet/metadata/content-inspection contracts and frozen evaluations are unchanged.
-Next: guided new-answer source intake as pending review, not automatic fact promotion or inference.
+Offline `review-intake` now prepares null-only answer templates and inspects separately confirmed
+snapshot-bound answers; read `docs/SOURCE_INTAKE.md`. Require six original inputs/current explicit
+draft/selection, three exact review flags and independently paired answer confirmation. Preserve
+exact text and uncertainty/non-applicability/refusal as unverified pending source review; no
+extraction, source write/promotion, accomplishment creation, decision/assembly transfer or blocker
+clearance. Templates stay blank after submission, missing/empty questions stay unanswered, complete
+collection is not approval and plan conflicts dominate. Keep full output private/bounded, original
+contracts unchanged and rendering/profile writes false. Next: separate pending-source review/promotion
+contract before answers can become evidence; gap/change reports follow separately, not implicit inference.
 Omitted states stay unknown; version-1 profile/draft files need no rewrite (not old decisions).
 Read `docs/MATCHING.md` for the
 retrieval boundary.

@@ -608,3 +608,33 @@ loaded/upgraded and no profile/draft/source-inspection/bullet/metadata/provider 
 Keep whole indented output bounded to 1 MiB, private and rendering false even when all finite
 component gates pass. No provider, dependency, research, live evaluation or full-resume approval.
 See `docs/SECTION_CONTENT_DECISIONS.md` for limits, exact semantics and user-review blind spots.
+
+## ADR-027 — Snapshot-bound new answers remain pending source text, never promoted evidence
+
+**Status:** Implemented in 0.22.0, offline only.
+
+Use a separate `review-intake` boundary instead of extending skill/coursework decisions to new
+claims or letting free text mutate the verified profile. Rebuild current content inspection from
+all original sources, explicit current draft/selection and three exact review gates. Emit an
+unfilled template with current bindings and source/question refs, never guessed choices, text,
+prior answers or approvals. Current policy expects two questions/item and fails closed if changed.
+
+Optional strict v1 answer input needs independent exact confirmation and matching intake/content
+policy plus plan/wording/selection/document hashes. Unique selected source/question pairs accept
+answered (nonblank text), uncertain, not-applicable or declined (nullable text). Keep validated text
+verbatim, including qualifiers and whitespace, as unverified pending source review, with individual
+snapshot/answer hashes independent of input order. No metric/date/ownership extraction or inference.
+
+Missing/empty questions stay `needs_user_answers`; explicit complete collection means only
+`pending_source_review`, even for nonanswers. Plan conflicts dominate as `blocked_by_plan`. Expose
+finite missing/nonanswer observations and complete original pending contexts/findings. Neither
+collection, confirmation, hashes nor zero findings prove truth, absent experience or job fit.
+Templates remain blank after submission. Reports/templates are not decisions, drafts or evidence.
+
+Bound strict input/default full indented output to 1 MiB, at most 1,024 responses and 8,192 characters
+per non-null text. Fail safely without raw private values, truncation or partial JSON. Require all
+six paths and confirmation before CLI reads, validate answers before profile access, write nothing
+and invoke no provider. No new dependency, source/profile migration, accomplishment creation,
+decision transfer, assembly integration/blocker clearance, research or rendering authority. Existing
+contracts/frozen evaluations remain intact. Separate source review/promotion is required before any
+new answer can become claim evidence; it is not implemented here. See `docs/SOURCE_INTAKE.md`.

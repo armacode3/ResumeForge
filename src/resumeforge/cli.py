@@ -44,9 +44,11 @@ from resumeforge.resume import (
     load_review_decisions,
     load_section_content_decisions,
     load_section_content_selection,
+    load_source_intake_answers,
     review_metadata,
     review_resume,
     review_section_content,
+    review_source_intake,
     suggest_wording,
 )
 
@@ -797,4 +799,81 @@ def review_content_command(
     if result.status == "blocked_by_plan" or (
         decisions is not None and result.status != "section_content_approved_by_user"
     ):
+        raise typer.Exit(code=3)
+
+
+@app.command("review-intake")
+def review_intake_command(
+    profile: Annotated[Path, typer.Option("--profile", help="Explicit local Markdown profile.")],
+    job: Annotated[Path, typer.Option("--job", help="Exact local job source.")],
+    requirements: Annotated[
+        Path, typer.Option("--requirements", help="Reviewed requirements JSON.")
+    ],
+    selection: Annotated[Path, typer.Option("--selection", help="Reviewed plan selection JSON.")],
+    draft: Annotated[
+        Path, typer.Option("--draft", help="Explicit current wording ResumeDocument.")
+    ],
+    content_selection: Annotated[
+        Path,
+        typer.Option(
+            "--content-selection", help="Explicit existing skill/coursework source choices."
+        ),
+    ],
+    answers: Annotated[
+        Path | None,
+        typer.Option(
+            "--answers", help="Snapshot-bound user answers; never profile or decision input."
+        ),
+    ] = None,
+    confirm_answers: Annotated[
+        bool,
+        typer.Option(
+            "--confirm-answers",
+            help="Confirm these exact submitted responses, not factual approval.",
+        ),
+    ] = False,
+    confirm_review: Annotated[
+        bool,
+        typer.Option(
+            "--confirm-review", help="Acknowledge reviewed requirements and both selections."
+        ),
+    ] = False,
+) -> None:
+    """Prepare blank questions or inspect pending user answers; never write/promote source facts."""
+    if not confirm_review:
+        raise typer.BadParameter(
+            "Review requirements and both selections, then pass --confirm-review."
+        )
+    if (answers is not None) != confirm_answers:
+        raise typer.BadParameter("Pair --answers with separate --confirm-answers.")
+    try:
+        document = load_job(job)
+        analysis = analyze_job(document, FakeProvider.from_file(requirements))
+        choices = load_selection(selection)
+        proposed = load_resume_document(draft)
+        content_choices = load_section_content_selection(content_selection)
+        supplied_answers = load_source_intake_answers(answers) if answers else None
+        candidate = load_profile(profile)
+        result = review_source_intake(
+            candidate.profile,
+            document,
+            analysis.requirements,
+            choices,
+            proposed,
+            content_choices,
+            answers=supplied_answers,
+            requirements_reviewed=True,
+            selection_reviewed=True,
+            content_selection_reviewed=True,
+            answers_confirmed=confirm_answers,
+        )
+    except (ProfileError, InputError, JobAnalysisError, PlanningError, ResumeError) as error:
+        typer.echo(f"Source intake review failed:\n{error}", err=True)
+        raise typer.Exit(code=1) from None
+    typer.echo(
+        "Offline pending source intake; no inference, profile writes, verification or rendering.",
+        err=True,
+    )
+    typer.echo(result.model_dump_json(indent=2))
+    if result.status == "blocked_by_plan":
         raise typer.Exit(code=3)
