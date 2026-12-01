@@ -65,6 +65,8 @@ src/resumeforge/
     assembly.py     exact source-bound assembly and finite readiness, never rendering authority
     section_content_models.py explicit skill/course source indices/labels and pending context
     section_content.py pending source copies, selected accomplishment context and review questions
+    content_decision_models.py separate bounded skill-usage/course-name user attestations
+    content_decisions.py fresh snapshot/passage/observation gates, no source fact promotion
     wording.py      source-bound provider proposals, minimized inputs, exact slots and fresh review
     benchmark.py    fixed synthetic wording replay/live harness, no automatic quality verdicts
 tests/
@@ -285,14 +287,15 @@ See `docs/METADATA_DECISIONS.md` and ADR-023.
 and exact review gates. Optional bullet v3 and metadata v1 decisions each require independent
 confirmation and unchanged reapplication through their original engines. The output-only structured
 document preserves plan section/entry/bullet order and exact wording, exposing only selected fields.
-It never fills an unselected minimum field, filters rejected content or copies unscoped sections.
+It never fills an unselected minimum field or filters rejected content. Skills/coursework now enter
+only through explicit current content selection and independently reapplied decisions (below).
 Independent applied-attestation summaries retain reasons/scopes/findings dispositions without
 duplicating the fresh review context. A separately versioned finite checklist exposes unresolved
 name/title selections, null values, unreviewed/rejected components, required choices, statuses,
 empty content, skills/coursework placeholders and plan conflicts. `components_reviewed` is neither
 complete-resume/publication approval nor semantic proof; rendering stays false and source records
 pending. Complete default output is bounded to 1 MiB. No assembly input parser, provider, writer,
-new dependency or policy migration is added. See `docs/STRUCTURED_ASSEMBLY.md` and ADR-024.
+new dependency or source-policy migration is added. See `docs/STRUCTURED_ASSEMBLY.md` and ADR-024.
 
 `resume.review_section_content` separately reconstructs wording/plan inspection from original
 sources, current explicit draft and strict skill/coursework selection, with three exact review
@@ -303,9 +306,26 @@ states and caveats stay intact. Nullable bounded literal label mentions are obse
 skill use, proficiency or attendance proof; absent evidence remains unknown. Neutral review
 questions have no prefilled answers/confirmations and save nothing. Independently versioned
 content snapshots bind plan/wording/selection; complete output is bounded to 1 MiB. No contact,
-unselected raw lists, provider, new-answer intake, content approval or assembly integration is
-added. Existing unscoped-section readiness blockers remain. See `docs/SECTION_CONTENT_REVIEW.md`,
+unselected raw lists, provider, new-answer intake or approval is added by inspection. See
+`docs/SECTION_CONTENT_REVIEW.md`,
 `docs/TAILORING_WORKFLOW.md` and ADR-025.
+
+`resume.apply_section_content_decisions` freshly rebuilds inspection and checks decision/content
+policy plus exact plan/wording/selection/document hashes. Each unique selected item has a user
+approve/reject choice, reason, explicit context disposition, exact reviewed source passages and
+current per-item observation acknowledgements. Skills require nonempty cited usage and a passage
+for every cited context; coursework scope is recorded-name-only. Unknown/cross-item/stale refs fail,
+missing reviews/non-use/uncertainty/revision remain pending, rejections retain content, and plan
+conflicts block approvals. No fact/proficiency/attendance inference or cross-scope transfer follows.
+
+Assembly now optionally takes explicit content selection plus independent content decisions/
+confirmation, recomputes matching wording snapshots, preserves exact pending items/questions/context
+in plan-ordered sections and exposes independent attestations/observations without duplicating full
+wording context. Output schema 2 and assembly/readiness v2 bind optional content identities. Absent,
+empty or unreviewed/rejected content stays unresolved; only those finite content blockers can clear.
+Original profile/draft/provider/metadata/bullet/content-inspection contracts stay unchanged; no old
+assembly receipt is loaded or upgraded. All full output remains bounded/private, no new facts are
+promoted, and rendering stays false. See `docs/SECTION_CONTENT_DECISIONS.md` and ADR-026.
 
 `resume.benchmark` preflights a fixed fictional six-case/seven-bullet corpus and invokes the same
 wording engine. Source-seed replay is the default, independent-response replay is explicit, and

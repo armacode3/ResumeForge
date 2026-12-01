@@ -1,4 +1,4 @@
-# Structured component assembly and finite readiness — 0.19.0
+# Structured component assembly and finite readiness — updated for 0.21.0
 
 `assemble-resume` places the **exact current wording and explicitly selected source metadata**
 in one immutable structured document. It reports unresolved content/field/review issues and can
@@ -6,7 +6,7 @@ reapply separately confirmed bullet and metadata decisions. It never renders, in
 values, edits wording, copies old approvals or grants full-resume/publication approval.
 
 This is a prerequisite to complete resume content, not a complete generation workflow. In
-particular, skills/coursework remain unresolved placeholders; there is no full-resume attestation,
+particular, skills/coursework need explicit independent selection/review; there is no full-resume attestation,
 required contact-method policy, layout/one-page check, renderer or PDF. A passing finite checklist
 is neither semantic/factual proof nor evidence that a resume is sufficient or safe to publish.
 
@@ -49,9 +49,15 @@ existing decision engines to reapply submitted choices. Recomputed reviews must 
 same assembly snapshot. All policy/hash/ref, finding acknowledgement and fragment-disposition gates
 remain unchanged. No profile verification or historical receipt substitutes for deliberate review.
 
+Optional `--content-selection` now exposes only explicitly selected recorded skills/coursework.
+Add separately paired `--content-decisions`/`--confirm-content-decisions` to reapply user choices;
+these require explicit content selection as well as existing `--confirm-review` for all supplied
+selections. See [SECTION_CONTENT_DECISIONS.md](SECTION_CONTENT_DECISIONS.md) for exact source-passage,
+observation, skill-usage and course-name-only gates. Other scopes do not approve this content.
+
 ## Output-only structured document
 
-`StructuredResume` uses schema version 1 and `assembly_version: structured-resume-assembly-v1`.
+`StructuredResume` uses schema version 2 and `assembly_version: structured-resume-assembly-v2`.
 It is **not** a new `ResumeDocument` input format and has no loader/editor/approval mechanism.
 It binds current `plan_sha256`, `wording_document_sha256`, `metadata_selection_sha256` and
 `metadata_document_sha256`. The outer `document_sha256` hashes its validated compact UTF-8 model
@@ -64,8 +70,11 @@ JSON, including default pending status. Hashes are snapshot identities, not sign
   Metadata selection/decision order cannot reorder planned entries or bullets.
 - `bullets`: unchanged submitted bullet IDs, evidence refs, text, order and pending status. No
   shortening, replacement, dropping rejected content or reuse of historical wording occurs.
-- Skills/coursework sections contain no entries or raw profile values. They remain visible
-  placeholders, even when included only through required preferences.
+- Skills/coursework sections have no background entries. Their `items` contain only explicit
+  current source copies/context/questions, remaining pending even with separately applied user
+  decisions. Without explicit content selection they remain empty unresolved placeholders.
+- Optional `section_content_version`, `content_selection_sha256` and
+  `section_content_document_sha256` bind current content. Absent content has null bindings.
 
 No name/title/contact value is copied merely because the readiness policy needs it. Missing
 selected scalars/links stay null/empty; dates, `present`, statuses, qualifiers and caveats are
@@ -79,9 +88,9 @@ review envelope. Bullet finding acknowledgements, unreviewed/revision fragment I
 dispositions remain visible. Underlying metadata/wording records stay pending regardless of
 attestations. The structured document/hash does not change merely because decision reasons change.
 
-## Limited version-1 readiness policy
+## Limited version-2 readiness policy
 
-`readiness_version: structured-resume-readiness-v1` is a finite prerequisite checklist, **not a
+`readiness_version: structured-resume-readiness-v2` is a finite prerequisite checklist, **not a
 universal resume completeness standard**. It requires:
 
 1. At least one planned background entry and at least one eligible selected bullet overall.
@@ -96,8 +105,10 @@ universal resume completeness standard**. It requires:
    content selection, or entry whose completion state is other than `completed`/`in_progress`.
    Metadata-only entries are allowed when explicitly selected and meeting the field/state gates;
    no educational/accomplishment claim is invented to give them a bullet.
-6. No selected/required skills or coursework section: their content/evidence review is not yet
-   implemented. Resolve through a future explicit workflow, not implicit omission or bulk approval.
+6. Planned skills/coursework need explicit nonempty source selections and independently current
+   effective user approvals for every item. Without selection they remain unresolved; empty
+   sections/empty overall explicit content never pass by vacuity. Skills require reviewed cited
+   usage and coursework scope is recorded name only, never attendance/completion/proficiency.
 
 All issues are blocking for this checklist, with stable codes and logical refs (not executable
 paths). Order is deterministic: plan conflicts, missing name selection, plan-ordered section/entry
@@ -107,7 +118,9 @@ issues, empty overall content, bullet decision issues, then selected-field missi
 | --- | --- |
 | `plan_conflict` | Current conflict; `plan_finding_code` links the preserved original finding. |
 | `no_entries`, `no_bullets`, `empty_section` | Empty content cannot pass by vacuity. |
-| `unscoped_section_unresolved` | Skills/coursework placeholder requires a separate future workflow. |
+| `unscoped_section_unresolved` | Planned skills/coursework has no explicit content selection. |
+| `section_content_empty` | Explicit content selection leaves a planned section or overall content empty. |
+| `content_decision_pending`, `content_decision_rejected`, `content_decision_blocked` | Current content item has no effective user approval. |
 | `required_entry_not_explicitly_selected` | Required placeholder was added by policy, not explicit content selection. |
 | `entry_status_unresolved` | Recorded completion state needs resolution; dates/verification cannot supply it. |
 | `required_field_unselected` | A minimum name/title field was not explicitly exposed; its private value is not copied. |
@@ -145,7 +158,9 @@ Set each decision confirmation to exact `True` only when that file was actually 
 absent decisions require exact `False`. The API and `AssemblyResult`/`StructuredResume` are exported
 from `resumeforge.resume`. Safe failures raise `ResumeError`; local file reads can raise `InputError`.
 
-Separate `review-content` now inspects pending explicitly selected skill/coursework names and
-user-cited accomplishment contexts; see `SECTION_CONTENT_REVIEW.md`. It is not assembly input and
-does not clear the blockers above. Next: a separately confirmed content-decision contract and
-deliberate assembly integration, before full-resume/publication attestation or trusted rendering.
+Content inspection envelopes/old receipts are not assembly input. Current explicit content selection
+and independently reapplied decisions are now supported, retaining separate `content_attestations`
+and `section_content_findings`. Original profile/wording/provider/metadata/bullet/content-inspection
+contracts remain unchanged; output schema/policy v2 is not an automatic upgrade or approval import.
+Next: guided new-answer source intake as pending review, followed by gap/change reports, before
+full-resume/publication attestation or trusted rendering.

@@ -2,6 +2,15 @@
 
 from resumeforge.resume.assembly import assemble_resume
 from resumeforge.resume.assembly_models import AssemblyResult, StructuredResume
+from resumeforge.resume.content_decision_models import (
+    SectionContentDecisionResult,
+    SectionContentDecisions,
+)
+from resumeforge.resume.content_decisions import (
+    apply_section_content_decisions,
+    load_section_content_decisions,
+    parse_section_content_decisions,
+)
 from resumeforge.resume.decisions import apply_review_decisions
 from resumeforge.resume.documents import (
     load_resume_document,
@@ -60,6 +69,8 @@ __all__ = [
     "ReviewDecisionResult",
     "ReviewDecisions",
     "ReviewWorksheet",
+    "SectionContentDecisionResult",
+    "SectionContentDecisions",
     "SectionContentReview",
     "SectionContentSelection",
     "StructuredResume",
@@ -67,17 +78,20 @@ __all__ = [
     "WordingResult",
     "apply_metadata_decisions",
     "apply_review_decisions",
+    "apply_section_content_decisions",
     "assemble_resume",
     "build_review_worksheet",
     "load_metadata_decisions",
     "load_metadata_selection",
     "load_resume_document",
     "load_review_decisions",
+    "load_section_content_decisions",
     "load_section_content_selection",
     "parse_metadata_decisions",
     "parse_metadata_selection",
     "parse_resume_document",
     "parse_review_decisions",
+    "parse_section_content_decisions",
     "parse_section_content_selection",
     "parse_wording_response",
     "review_metadata",

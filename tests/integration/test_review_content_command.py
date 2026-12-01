@@ -233,7 +233,7 @@ def test_empty_selection_never_exposes_unselected_profile_labels(content_args: l
     assert "private-unused-framework" not in result.stdout
 
 
-@pytest.mark.parametrize("option", ["--provider", "--model", "--decisions", "--confirm-decisions"])
+@pytest.mark.parametrize("option", ["--provider", "--model", "--approve-all", "--verified"])
 def test_no_inference_or_approval_options(content_args: list[str], option: str) -> None:
     result = runner.invoke(app, [*content_args, option])
     assert result.exit_code == 2

@@ -17,9 +17,11 @@ selection, layout and compilation. Profile/job/PDF/model content is untrusted da
   provenance before permitting claim use. User confirmation is an assertion, not independent truth
   proof. No bulk “VERIFIED SKILLS” promotion, inferred metrics or automatic source migration.
 - In 0.20.0, explicit **existing** skill/coursework source selection, cited current-plan contexts
-  and neutral review questions are implemented by `review-content`. Answer capture/source intake,
-  content attestations and assembly integration are not yet implemented; see
-  [SECTION_CONTENT_REVIEW.md](SECTION_CONTENT_REVIEW.md).
+  and neutral review questions are implemented by `review-content`. In 0.21.0, separate skill-usage/
+  course-name user decisions and deliberate assembly integration are available, without source
+  fact promotion or attendance/proficiency proof. Answer capture/source intake is still unimplemented;
+  see [SECTION_CONTENT_REVIEW.md](SECTION_CONTENT_REVIEW.md) and
+  [SECTION_CONTENT_DECISIONS.md](SECTION_CONTENT_DECISIONS.md).
 
 ## Before editing a resume
 

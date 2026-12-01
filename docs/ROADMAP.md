@@ -206,11 +206,17 @@ and neutral usage/contribution questions. No proficiency/attendance inference, n
 content approval or assembly integration; all content/blockers stay pending. See
 `docs/SECTION_CONTENT_REVIEW.md`, `docs/TAILORING_WORKFLOW.md` and ADR-025.
 
-**Next:** separately confirmed snapshot-bound skill/coursework user decisions and deliberate assembly
-integration. Guided new-answer source intake, before-edit requirement gap reports and proposed
-change/omission reports follow as separate slices under the adopted tailoring policy. Keep the
-conservative wording default; semantic proof, full-resume approval, rendering and ranking remain
-unimplemented. No implicit research/live run, PDF import or model setup.
+Implemented in 0.21.0: independently confirmed snapshot-bound content user decisions, requiring
+reviewed source passages/current observation acknowledgements. Skills require cited usage; coursework
+scope is recorded name only. Missing/uncertain/revision reviews stay pending, rejection preserves
+content and plan conflicts block approval. Deliberate optional assembly integration preserves
+pending content/findings and independent scopes under output schema/assembly/readiness v2, never
+full-resume/rendering approval. See `docs/SECTION_CONTENT_DECISIONS.md` and ADR-026.
+
+**Next:** guided new-answer source intake as pending review, followed separately by before-edit
+requirement gap reports and proposed change/omission reports under the adopted tailoring policy.
+Keep the conservative wording default; semantic proof, full-resume approval, rendering and ranking
+remain unimplemented. No implicit research/live run, PDF import or model setup.
 
 Generate structured bullets with accomplishment IDs, check unsupported tools/metrics/ownership,
 dates and contradictions, report gaps, and implement review/approval. Gate: fabricated-claim
