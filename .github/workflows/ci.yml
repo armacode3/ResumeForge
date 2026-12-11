@@ -452,6 +452,31 @@ jobs:
               assert proposal["statement"] == intake["responses"][index]["text"]
               assert not proposal["verified"] and proposal["completion_status"] == "unknown"
               assert proposal["metrics"] == proposal["technologies"] == []
+          doc = prepared["document"]
+          promotions = {"schema_version": 1, "promotion_version": "source-promotion-decisions-v1",
+              "preparation_version": doc["preparation_version"], "plan_sha256": doc["plan_sha256"],
+              "preparation_document_sha256": prepared["document_sha256"],
+              "mappings_model_sha256": doc["mappings_model_sha256"],
+              "source_decisions_model_sha256": doc["source_decisions_model_sha256"],
+              "additions": [{"accomplishment_id": i["mapping"]["accomplishment_id"],
+                  "decision": "approve_addition", "reason": "Synthetic permission, not verification.",
+                  "statement_confirmed": True, "parent_relationship_confirmed": False}
+                  for i in doc["items"]]}
+          permission_options = ["--promotion-decisions", "promotion-decisions.json",
+                                "--confirm-promotion-decisions"]
+          for parent_confirmed in (False, True):
+              for choice in promotions["additions"]:
+                  choice["parent_relationship_confirmed"] = parent_confirmed
+              Path("promotion-decisions.json").write_text(json.dumps(promotions))
+              process = subprocess.run(prepare_args + prepare_options + permission_options,
+                  capture_output=True, text=True, check=False, timeout=10)
+              assert process.returncode == (0 if parent_confirmed else 3), process.stderr
+              permission = json.loads(process.stdout)
+              assert permission["promotion_authorized"] == parent_confirmed
+              assert permission["review"] == prepared and profile.read_bytes() == profile_before
+              assert not permission["profile_write_authorized"] and not permission["claim_use_authorized"]
+              assert not permission["rendering_authorized"]
+              assert all(not i["proposal"]["verified"] for i in permission["review"]["document"]["items"])
           choices = source_choices(intake)
           choices["responses"][0]["decision"] = "needs_revision"
           Path("intake-source-decisions.json").write_text(json.dumps(choices))

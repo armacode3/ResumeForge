@@ -231,8 +231,14 @@ Unaccepted/blocked mappings stay visible without proposals; verified remains fal
 unknown and no metrics/technologies are inferred. No profile write, promotion, eligibility or
 assembly clearance. See `docs/SOURCE_PREPARATION.md` and ADR-029.
 
-**Next:** separate snapshot-bound promotion decisions and deliberate profile integration, retaining
-provenance and independent verification/completion; before-edit gap/change reports follow separately.
+Implemented in 0.25.0: independently confirmed snapshot-bound permission for exact prepared profile
+additions, requiring separate statement and parent confirmations. Missing/unprepared/unconfirmed/
+revision records remain pending, rejections retain content and conflicts block approvals; empty sets
+never pass. Original proposals remain unverified/unknown-state, and no writer, integration, eligibility
+or assembly clearance is added. See `docs/SOURCE_PROMOTION_DECISIONS.md` and ADR-030.
+
+**Next:** deliberate append-only profile integration retaining provenance, original text/notes and
+independent verification/completion; before-edit gap/change reports follow separately.
 Keep the conservative wording default; semantic proof, full-resume approval, rendering and ranking
 remain unimplemented. No implicit research/live run, PDF import or model setup.
 

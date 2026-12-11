@@ -73,6 +73,8 @@ src/resumeforge/
     intake_decisions.py fresh answer/snapshot/observation gates, no claim eligibility or promotion
     preparation_models.py explicit snapshot-bound parent/new-ID mappings and pending proposals
     preparation.py whole accepted-answer copies, no extraction, promotion or source writes
+    promotion_models.py strict independent exact-addition permissions and applied records
+    promotion.py fresh preparation/statement/parent gates, no integration or verification
     wording.py      source-bound provider proposals, minimized inputs, exact slots and fresh review
     benchmark.py    fixed synthetic wording replay/live harness, no automatic quality verdicts
 tests/
@@ -371,6 +373,18 @@ unaccepted sources and plan conflicts remain explicit; unmapped review context i
 default output/input is bounded/private, profile/claim/promotion/rendering authority false, and
 existing source/decision/assembly/provider contracts unchanged. New offline `prepare-sources` needs
 nine paths and four independent CLI confirmations. See `docs/SOURCE_PREPARATION.md` and ADR-029.
+
+`resume.apply_source_promotion_decisions` replays preparation from all nine originals and seven exact
+review/answer/source-decision/mapping/promotion flags. Separate strict v1 decisions bind current
+preparation policy, plan, complete preparation document, mappings and source decisions. Unique
+current mapped IDs take approve-addition/reject/revise choices, reasons and independent statement/
+parent booleans. Missing/null-proposal/unconfirmed choices remain pending, rejection/revision retains
+content and conflicts block approval. Only nonempty wholly approved mapped sets get whole-set narrow
+permission; applied records preserve partial outcomes without choosing a subset. Original proposals
+stay pending/unverified/unknown-state with empty metrics/technologies. Optional paired promotion
+options extend `prepare-sources`; normal preparation is unchanged. Full private input/output remains
+bounded to 1 MiB, with no profile write/integration, eligibility, cross-scope transfer or rendering.
+See `docs/SOURCE_PROMOTION_DECISIONS.md` and ADR-030.
 
 `resume.benchmark` preflights a fixed fictional six-case/seven-bullet corpus and invokes the same
 wording engine. Source-seed replay is the default, independent-response replay is explicit, and

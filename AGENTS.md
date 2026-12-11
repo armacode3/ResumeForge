@@ -122,8 +122,18 @@ ones have null proposals and explicit issues, empty sets stay unresolved, and un
 visible. Proposals are unverified, completion unknown, technologies/metrics empty regardless of
 parent context; no profile write, promotion, claim eligibility, approval transfer or assembly clearance.
 Keep output private/bounded and all authority flags false. Existing contracts/frozen evaluations
-remain unchanged. Next: separate snapshot-bound promotion decisions and deliberate profile integration,
-retaining provenance and independent verification/completion; gap/change reports follow separately.
+remain unchanged. Separate promotion decisions are described below; profile integration stays deliberate.
+Optional `prepare-sources --promotion-decisions ... --confirm-promotion-decisions` now records narrow
+exact-addition permission; read `docs/SOURCE_PROMOTION_DECISIONS.md`. Require all originals, seven
+exact API flags and current preparation/plan/document/mapping/source-decision bindings. Unique mapped
+IDs need approve-addition/reject/revise, reasons and separate statement/parent booleans; do not prefill.
+Missing/unprepared/unconfirmed/revision choices remain pending, rejections preserve content and plan
+conflicts block approvals. Empty/partial sets never gain whole-set permission. Keep proposals pending,
+unverified, completion unknown and technologies/metrics empty. Promotion permission is not verification,
+eligibility, parent proof, a receipt input, profile-write authority, cross-scope approval or rendering.
+Keep existing contracts/frozen evaluations unchanged, full private output bounded and no auto subset
+selection/integration. Next: deliberate append-only profile integration retaining provenance, original
+text/notes and independent verification/completion; gap/change reports follow separately.
 Omitted states stay unknown; version-1 profile/draft files need no rewrite (not old decisions).
 Read `docs/MATCHING.md` for the
 retrieval boundary.

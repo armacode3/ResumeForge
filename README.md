@@ -128,6 +128,10 @@ and no acceptance grants claim use or profile edits. See
 parent entries and new accomplishment IDs. Full text/qualifiers stay unchanged, verification remains
 false and completion unknown. Unaccepted/blocked mappings stay visible without proposals; no profile
 write, promotion or claim use is authorized. See [docs/SOURCE_PREPARATION.md](docs/SOURCE_PREPARATION.md).
+Optional `--promotion-decisions` with separate `--confirm-promotion-decisions` now records permission
+for exact proposed additions, requiring both statement and parent confirmation. This does not write
+the profile or change verification/completion. See
+[docs/SOURCE_PROMOTION_DECISIONS.md](docs/SOURCE_PROMOTION_DECISIONS.md).
 
 **End-to-end resume generation is not implemented.** There is no cloud provider, relevance-ranking engine,
 database, template renderer, PDF compiler, API, or browser extension yet.

@@ -696,3 +696,32 @@ verification, evidence eligibility, source promotion, parent proof, cross-scope 
 clearance or rendering authority. Separate promotion review/profile integration remains future work.
 No dependency, existing contract/policy migration, provider or frozen evaluation change. See
 `docs/SOURCE_PREPARATION.md`.
+
+## ADR-030 — Exact-addition permission is not verification, integration or publication
+
+**Status:** Implemented in 0.25.0, offline only.
+
+Reconstruct current source preparation from all originals with seven exact source/answer/decision/
+mapping/promotion acknowledgements. A separate strict v1 file binds promotion/preparation policy,
+plan, complete preparation document, mappings and source decisions. Unique current mapped IDs take
+approve-addition/reject/revise choices, nonblank reasons and independently explicit statement and
+parent-relationship booleans. No replacement text/IDs/parents, completion, metrics or verified flags.
+Whole document binding covers exact proposals, qualifiers and all source/answer/context identities;
+unknown/stale/duplicate references fail without partial JSON or inferred approval migration.
+
+Only a present unblocked proposal with both confirmations can gain narrow exact-addition permission.
+Missing choices, confirmations, proposals and source acceptance remain pending; reasons cannot waive
+them. Rejections/revision requests preserve content, plan conflicts dominate/block approvals, and
+empty sets never pass. Retain partial applied outcomes but grant whole-set promotion permission only
+to a nonempty fully approved mapped set; never implicitly choose an approved subset. Original
+proposal/source states remain pending/unverified/unknown-completion with empty metrics/technologies.
+User assertions and hashes do not prove truth, semantic support, parent relationships or attention.
+
+Extend only `prepare-sources` with paired optional promotion decisions/confirmation. Keep original
+preparation behavior, all input/usage/read gates and 1 MiB strict JSON/API/full-output bounds, 32-level
+JSON depth, 1,024 decisions and 8,192-character reasons. Full fresh context stays visible alongside
+separate applied records and safe errors. Receipts are not input authority; future integration must
+recompute/reapply originals with deliberate whole-set consent. No profile write/integration,
+replacement, verification, eligibility, cross-scope approval, assembly clearance, inference or
+rendering authority. No new dependency or existing policy/provider/frozen evaluation migration.
+See `docs/SOURCE_PROMOTION_DECISIONS.md`.

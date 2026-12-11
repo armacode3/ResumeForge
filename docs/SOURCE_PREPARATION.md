@@ -117,6 +117,8 @@ and mappings, plus six exact-true flags: `requirements_reviewed`, `selection_rev
 `content_selection_reviewed`, `answers_confirmed`, `source_decisions_confirmed`, `mappings_confirmed`.
 Safe failures raise `ResumeError`; local reads may raise `InputError`.
 
-Next: separate snapshot-bound promotion decisions and deliberate profile integration, preserving
-provenance and independent verification/completion. Before-edit gap/change reports remain separate.
+Separate snapshot-bound promotion decisions now exist; see
+[SOURCE_PROMOTION_DECISIONS.md](SOURCE_PROMOTION_DECISIONS.md). They grant exact-addition permission,
+not profile writes or verification. Deliberate profile integration with provenance and independent
+verification/completion remains future work. Before-edit gap/change reports remain separate.
 Existing source/intake/decision/assembly/provider contracts and frozen evaluations are unchanged.

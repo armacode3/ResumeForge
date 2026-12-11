@@ -1294,3 +1294,60 @@
   provenance and independent verification/completion. Before-edit gap/change reports remain separate;
   semantic proof, full-resume publication, rendering/layout/PDF, ranking, history and cloud inference
   remain unimplemented. A source proposal is not a verified accomplishment or permission to use claims.
+
+## Session 031 — Snapshot-bound permission for exact prepared profile additions
+
+- User confirmed source preparation was merged, requested a development-status update, and
+  authorized the next slice. Explained current Phase 4 boundaries and remaining profile integration,
+  gap/change reports, publication review and Phase 5 rendering/export, with history/deployment/API/
+  extension later. Fetched merged `main` at `5826204`, fast-forwarded local main and created
+  `feat/source-promotion-decisions` from a clean tree. Prior `e81633b` hosted Python 3.12/3.13 CI passed.
+  No private profiles, answers, decisions or receipts were read, promoted or migrated; no inference,
+  research, runtime/model setup, PDF import or frozen evaluation rerun was performed.
+- Added strict frozen v1 `SourcePromotionDecisions` binding promotion/preparation policies, plan,
+  complete preparation document, mappings and source decisions. Unique current mapped addition IDs
+  take approve-addition/reject/revise choices, nonblank reasons and separately explicit strict
+  statement/parent-relationship booleans. No replacement text/IDs/parents, verification, completion,
+  dates, technologies or metrics can be supplied. Unknown/stale/duplicate records fail safely.
+- Added `apply_source_promotion_decisions`, requiring originals/current draft/selections, answers,
+  source decisions, mappings, promotion decisions and seven exact acknowledgements. Freshly replay
+  existing preparation and source gates; whole preparation binding retains text, qualifiers, IDs,
+  parents, context, order/reasons and source/answer/decision identity. No receipt import or automatic
+  stale-approval transfer. Decision ordering cannot reorder original mapped additions.
+- Only a present unblocked proposal with both statement and parent confirmations can receive narrow
+  exact-addition permission. Missing choices/confirmations/proposals/source acceptance stay pending;
+  reasons cannot waive them. Rejections/revision requests preserve content, conflicts dominate/block
+  approvals, and empty sets never pass. Retain partial individual outcomes but whole-set permission
+  requires a nonempty wholly approved mapped set; no automatic approved-subset selection occurs.
+- Preserve the full fresh pending preparation plus separate applied choices/reasons/confirmations.
+  Original proposals remain unverified, unknown-completion, empty-metric/technology pending records.
+  User parent/statement assertions are not independent truth or semantic proof. Permission is only
+  for exact prepared additions; profile-write, claim-use and rendering authority stay false. No
+  integration, writer, replacement, evidence eligibility, cross-scope transfer or assembly clearance.
+- Extended only `prepare-sources` with paired `--promotion-decisions` and separate confirmation,
+  retaining nine original required paths/four source confirmations and unchanged ordinary behavior.
+  All option gates precede reads, and promotion format validates before profile access. Decision
+  mode exits 0 only for whole-set permission; 3 retains unresolved/rejected/revision/blocked results;
+  1 rejects invalid/stale/excessive input/output with no JSON; 2 rejects usage before I/O. Existing
+  1 MiB input/full default output, 32-level strict JSON/API, 1,024-record and 8,192-character reason
+  limits remain fail-closed without truncation/private errors.
+- Added synthetic unit/installed-CLI tests for exact scope/content retention, separate parent/
+  statement confirmations, all partial/rejected/revision/unprepared/empty/conflicted outcomes,
+  current bindings and changed mappings, seven exact flags, malformed/self-verifying/excessive
+  inputs, immutable/privacy/offline/read-only behavior and unchanged assembly blockers. A fixture
+  dependency import was missing in the first integration run; registered it explicitly and reran,
+  without changing application gates. CI wheel smoke checks pending parent confirmation then exact
+  narrow permission, preserving unverified proposals and unchanged original profile bytes.
+- Added `docs/SOURCE_PROMOTION_DECISIONS.md`/ADR-030 and updated actual-status/context/related guides.
+  Application 0.25.0; dependencies, existing source/intake/preparation/bullet/metadata/content/assembly/
+  provider contracts and frozen evaluations are unchanged. Local Python 3.12.3: all 1,852 tests
+  passed with GitHub-like colors and 99.98% branch-aware coverage; Ruff lint/format, strict mypy
+  (108 files), dependency checks and source/wheel builds passed. Fresh locked editable/runtime-only
+  installations, all 1,852 tests against the installed wheel outside the repository (99.98% coverage)
+  and the exact CI runtime-wheel smoke passed. Reviewed all 20 staged public files and both
+  distributions' paths/content/secret patterns; private/runtime data is excluded, package sources
+  match staging, protected contracts are unchanged and historical log append-only. Hosted outcomes
+  are checked after push, not inferred from local success.
+- Next: deliberate append-only profile integration with retained provenance, original text/notes and
+  independent verification/completion. Gap/change reports, full-resume publication, rendering/export,
+  ranking, history and cloud inference remain separate; no automated truth or model-quality claim.
