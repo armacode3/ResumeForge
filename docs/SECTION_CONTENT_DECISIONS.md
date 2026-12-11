@@ -151,6 +151,7 @@ confirmation; absent optional inputs require exact false flags. Safe failures ra
 Separate [SOURCE_INTAKE.md](SOURCE_INTAKE.md) now covers guided pending answers; these never supply
 decision passages, promote evidence or clear assembly blockers. Independent exact-answer source
 review is now documented in [INTAKE_SOURCE_DECISIONS.md](INTAKE_SOURCE_DECISIONS.md); it cannot grant
-content approvals or claim eligibility. Source preparation/promotion, before-edit requirement gap
+content approvals or claim eligibility. [SOURCE_PREPARATION.md](SOURCE_PREPARATION.md) now covers
+explicit pending parent/new-ID proposals, not profile writes. Promotion, before-edit requirement gap
 and proposed change/omission reports remain future separate slices.
 Research/PDF/ranking/rendering remain separate.

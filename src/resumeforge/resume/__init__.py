@@ -62,6 +62,12 @@ from resumeforge.resume.models import (
     WordingResponse,
     WordingResult,
 )
+from resumeforge.resume.preparation import (
+    load_source_preparation_mappings,
+    parse_source_preparation_mappings,
+    prepare_sources,
+)
+from resumeforge.resume.preparation_models import SourcePreparationMappings, SourcePreparationResult
 from resumeforge.resume.section_content import (
     load_section_content_selection,
     parse_section_content_selection,
@@ -92,6 +98,8 @@ __all__ = [
     "SectionContentSelection",
     "SourceIntakeAnswers",
     "SourceIntakeReview",
+    "SourcePreparationMappings",
+    "SourcePreparationResult",
     "StructuredResume",
     "WordingResponse",
     "WordingResult",
@@ -109,6 +117,7 @@ __all__ = [
     "load_section_content_decisions",
     "load_section_content_selection",
     "load_source_intake_answers",
+    "load_source_preparation_mappings",
     "parse_intake_source_decisions",
     "parse_metadata_decisions",
     "parse_metadata_selection",
@@ -117,7 +126,9 @@ __all__ = [
     "parse_section_content_decisions",
     "parse_section_content_selection",
     "parse_source_intake_answers",
+    "parse_source_preparation_mappings",
     "parse_wording_response",
+    "prepare_sources",
     "review_metadata",
     "review_resume",
     "review_section_content",

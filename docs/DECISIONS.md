@@ -667,3 +667,32 @@ and rendering remain explicitly false; no extraction, parent mapping, accomplish
 source promotion, cross-scope approval or assembly integration. A source-preparation/mapping and
 promotion contract is still needed before reviewed answers become profile evidence. No new provider,
 dependency, migration, research or frozen evaluation rerun. See `docs/INTAKE_SOURCE_DECISIONS.md`.
+
+## ADR-029 — Explicit whole-answer preparation does not promote or mutate profile evidence
+
+**Status:** Implemented in 0.24.0, offline only.
+
+Reapply independent source decisions from all originals, explicit answers/current draft/selections,
+and six exact source/answer/decision/mapping acknowledgements. A strict v1 mapping file binds current
+preparation/intake/content/source-decision policies, plan/wording/content/answer/decision snapshots,
+each exact submitted answer, one explicitly selected non-excluded parent and a new accomplishment
+ID. Require distinct source/question pairs and proposed IDs; reject collisions with all existing
+accomplishments, unknown/unsubmitted refs, required-only/unselected parents and replacement facts.
+No automatic selection, guessed parent relationship, split/merge, deduplication or profile migration.
+
+Preserve explicit mapping order/reasons and all original source review/context. Each row retains
+parent section/state and effective source review. Plan conflicts or unaccepted mapped answers give
+visible issues/null proposals, not silent omission. Accepted mapped answers yield whole exact-text
+pending proposals, retaining whitespace and qualifiers; verified stays false, completion unknown and
+technologies/metrics empty, independently of parent states. Deliberate accepted subsets are allowed
+without approving or dropping unmapped pending/rejected questions. Empty mappings never pass.
+
+Use output-only snapshot documents with complete provenance/hash and private bounded full output.
+Add separate read-only `prepare-sources` with nine required paths and four CLI confirmations before
+I/O; validate file formats before profile access. Revalidate API inputs, preserve 1 MiB input/default
+full output and 32-level JSON bounds, 1,024 mappings and 8,192-character reasons/text; fail safely
+without private errors, partial JSON or truncation. Source proposals are not profile/draft input,
+verification, evidence eligibility, source promotion, parent proof, cross-scope approval, assembly
+clearance or rendering authority. Separate promotion review/profile integration remains future work.
+No dependency, existing contract/policy migration, provider or frozen evaluation change. See
+`docs/SOURCE_PREPARATION.md`.

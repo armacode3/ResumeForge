@@ -71,6 +71,8 @@ src/resumeforge/
     intake.py      fresh question/answer inspection without source writes, extraction or promotion
     intake_decision_models.py independent exact-answer source review choices and attestations
     intake_decisions.py fresh answer/snapshot/observation gates, no claim eligibility or promotion
+    preparation_models.py explicit snapshot-bound parent/new-ID mappings and pending proposals
+    preparation.py whole accepted-answer copies, no extraction, promotion or source writes
     wording.py      source-bound provider proposals, minimized inputs, exact slots and fresh review
     benchmark.py    fixed synthetic wording replay/live harness, no automatic quality verdicts
 tests/
@@ -357,6 +359,18 @@ with separate applied attestations and no inferred fact fields. Empty sets never
 ordinary inspection remains unchanged. Full private output/input is bounded to 1 MiB; no profile
 write, claim eligibility, evidence promotion, cross-scope transfer, assembly clearance or rendering.
 See `docs/INTAKE_SOURCE_DECISIONS.md` and ADR-028.
+
+`resume.prepare_sources` snapshots the profile and replays source decisions from originals with
+six exact review/answer/decision/mapping flags. Strict mappings bind current source/answer/decision
+identities plus unique submitted questions, exact per-answer hashes, deliberately chosen explicitly
+selected non-excluded parents and new noncolliding accomplishment IDs. No inferred parent/field,
+splitting, merging or replacement text. Output preserves mapping order and unresolved rows; only
+effectively accepted answers produce whole exact-text pending proposals. Verification stays false,
+completion unknown and technologies/metrics empty, independently of parent states. Empty mappings,
+unaccepted sources and plan conflicts remain explicit; unmapped review context is retained. Complete
+default output/input is bounded/private, profile/claim/promotion/rendering authority false, and
+existing source/decision/assembly/provider contracts unchanged. New offline `prepare-sources` needs
+nine paths and four independent CLI confirmations. See `docs/SOURCE_PREPARATION.md` and ADR-029.
 
 `resume.benchmark` preflights a fixed fictional six-case/seven-bullet corpus and invokes the same
 wording engine. Source-seed replay is the default, independent-response replay is explicit, and

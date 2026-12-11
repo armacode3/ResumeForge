@@ -422,6 +422,51 @@ jobs:
           assert not source_review["claim_use_authorized"]
           assert not source_review["profile_write_authorized"] and not source_review["rendering_authorized"]
           assert all(not r["verified"] for r in source_review["review"]["responses"])
+          mapped = {k: v for k, v in intake["answer_template"].items() if k != "answers"}
+          mapped.update(preparation_version="source-preparation-v1",
+              source_decision_version=source_review["decision_version"],
+              answers_model_sha256=intake["answers_model_sha256"],
+              source_decisions_model_sha256=source_review["decisions_model_sha256"],
+              mappings=[{"source_ref": r["source_ref"], "question_index": r["question_index"],
+                  "answer_sha256": r["answer_sha256"], "entry_id": "edu_example",
+                  "accomplishment_id": f"acc_prepared_{index}",
+                  "reason": "Explicit fictional parent choice; no inferred relationship."}
+                  for index, r in enumerate(intake["responses"][:2])])
+          Path("source-mappings.json").write_text(json.dumps(mapped))
+          prepare_args = intake_args.copy()
+          prepare_args[3] = "prepare-sources"
+          prepare_options = ["--answers", "intake-answers.json", "--confirm-answers",
+              "--source-decisions", "intake-source-decisions.json", "--confirm-source-decisions",
+              "--mappings", "source-mappings.json", "--confirm-mappings"]
+          profile_before = profile.read_bytes()
+          process = subprocess.run(prepare_args + prepare_options,
+              capture_output=True, text=True, check=False, timeout=10)
+          assert process.returncode == 0, process.stderr
+          prepared = json.loads(process.stdout)
+          assert prepared["status"] == "pending_promotion_review"
+          assert prepared["review"] == source_review and profile.read_bytes() == profile_before
+          assert not any(prepared[k] for k in ("profile_write_authorized", "promotion_authorized",
+                                              "claim_use_authorized", "rendering_authorized"))
+          for index, item in enumerate(prepared["document"]["items"]):
+              proposal = item["proposal"]
+              assert proposal["statement"] == intake["responses"][index]["text"]
+              assert not proposal["verified"] and proposal["completion_status"] == "unknown"
+              assert proposal["metrics"] == proposal["technologies"] == []
+          choices = source_choices(intake)
+          choices["responses"][0]["decision"] = "needs_revision"
+          Path("intake-source-decisions.json").write_text(json.dumps(choices))
+          process = subprocess.run(intake_args + source_options,
+              capture_output=True, text=True, check=False, timeout=10)
+          assert process.returncode == 3, process.stderr
+          mapped["source_decisions_model_sha256"] = json.loads(process.stdout)["decisions_model_sha256"]
+          Path("source-mappings.json").write_text(json.dumps(mapped))
+          process = subprocess.run(prepare_args + prepare_options,
+              capture_output=True, text=True, check=False, timeout=10)
+          assert process.returncode == 3, process.stderr
+          prepared = json.loads(process.stdout)
+          assert prepared["status"] == "needs_source_review"
+          assert prepared["document"]["items"][0]["proposal"] is None
+          assert prepared["document"]["items"][1]["proposal"] is not None
           def content_choices(report):
               doc = report["document"]
               return {"schema_version": 1, "decision_version": "section-content-decisions-v1",

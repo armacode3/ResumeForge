@@ -114,7 +114,8 @@ answers require exact false. Safe failures raise `ResumeError`; file reads may r
 
 Separate [INTAKE_SOURCE_DECISIONS.md](INTAKE_SOURCE_DECISIONS.md) now records exact-answer user
 source review with independent decision confirmation; it grants no claim eligibility/profile edits.
-Explicit source preparation/mapping and promotion before answers become evidence, before-edit gap
-and proposed change/omission reports remain future separate slices. Existing profile,
+Explicit pending source preparation/mapping is documented in [SOURCE_PREPARATION.md](SOURCE_PREPARATION.md).
+Promotion before answers become evidence, before-edit gap and proposed change/omission reports
+remain future separate slices. Existing profile,
 draft, content inspection/decisions, bullet/metadata/assembly policies and provider/frozen evaluation
 contracts are unchanged. No automatic source migration, semantic proof or rendering is implemented.

@@ -1238,3 +1238,59 @@
   before reviewed answers can become profile evidence. Before-edit gap/change reports remain separate;
   semantic proof, full-resume publication, rendering/layout/PDF, ranking, history and cloud inference
   remain unimplemented. A source review receipt is not a verified accomplishment or claim permission.
+
+## Session 030 — Explicit whole-answer source proposals and parent mapping
+
+- User confirmed exact-answer source decisions were merged and authorized the next slice. Fetched
+  merged `main` at `867dbe3`, fast-forwarded local main and created `feat/source-preparation-proposals`
+  from a clean tree. Prior `0b36640` hosted Python 3.12/3.13 CI passed. No private profile, answers,
+  decisions or receipts were read, approved, migrated or promoted; no inference, research, PDF import,
+  runtime/model setup or frozen evaluation rerun was performed.
+- Added strict frozen v1 source mappings binding current preparation/intake/content/source-decision
+  policies, plan/wording/content/answer/decision snapshots and exact individual submitted answers.
+  Each unique source/question pair deliberately selects one existing parent and a new distinct
+  accomplishment ID with a nonblank reason. No replacement statement, verification, completion,
+  technologies, metrics, automatic parent choice, split/merge or deduplication is allowed.
+- Added `prepare_sources` requiring all originals/current explicit draft/selections, answers,
+  independent source decisions and explicit mappings, with six exact API acknowledgements. Snapshot
+  the profile, freshly reapply existing source decisions and reject unknown/unsubmitted/cross-question
+  refs, stale bindings, collisions with any existing accomplishment and unknown/unselected/excluded
+  or required-only parents. All eight background categories are supported without creating entries
+  or exposing titles/contact/other raw metadata. Mapping a parent remains a user assertion, not proof.
+- Preserve explicit mapping order/reasons, original source review/findings and parent section/state.
+  Every row remains visible: plan conflicts or ineffective source acceptance yield explicit issues
+  and null proposals. Accepted mapped answers yield whole exact-text proposals including whitespace
+  and qualifiers, never extracted/reworded claims. Proposals are unverified, completion unknown,
+  technologies/metrics empty and pending promotion review, independently of recorded parent states.
+- Allow deliberate accepted subsets without silently selecting/approving unmapped answers. Empty
+  mappings need mapping; unaccepted mapped sources need source review; conflicts dominate. Even
+  pending_promotion_review authorizes no promotion, profile write, claim eligibility, cross-scope
+  approvals, evidence selection, assembly clearance or rendering. Original source states stay pending.
+- Added offline read-only `prepare-sources` with nine required paths and four separate confirmations
+  before any I/O, with input formats validated before profile access. Exit 0 emits pending proposals
+  only; 3 retains empty/unresolved/blocked results; 1 rejects invalid/stale/excessive input/output
+  without JSON; 2 rejects usage before reads. No provider, writer, new dependency or existing schema/
+  policy migration. Bound strict JSON/API input/full default output to 1 MiB, JSON depth to 32,
+  mapping count to 1,024 and reasons/statements to 8,192 characters without truncation/private errors.
+- Added synthetic unit/installed-CLI tests for full exact text, all parent categories, independent
+  completion/verification, source and parent/reference/ID/binding gates, explicit order/subsets,
+  unaccepted/empty/conflicted states, six exact flags, nine CLI paths/four confirmations, malformed/
+  self-approving/bounded input, immutable/privacy/offline/read-only behavior and unchanged matching/
+  assembly blockers. An all-category test initially targeted the sample's intentionally excluded
+  tutoring entry; deliberately changed only that positive fictional fixture, preserving rejection
+  of excluded parents in separate tests. CI wheel smoke covers pending proposals and revision rows.
+- Added `docs/SOURCE_PREPARATION.md`/ADR-029 and updated actual-status/context/related guides.
+  Application 0.24.0; dependencies and existing source/intake/source-decision/bullet/metadata/content/
+  assembly/provider contracts and frozen corpora/protocols/results remain unchanged. Resumed after
+  temporary verification logs expired and reran the checks. Local Python 3.12.3: all 1,769 tests
+  passed with GitHub-like colors and 99.98% branch-aware coverage; Ruff lint/format, strict mypy
+  (104 files), dependency checks and source/wheel builds passed. Fresh locked editable/runtime-only
+  installations, all 1,769 tests against the installed wheel outside the repository (99.98% coverage)
+  and the exact CI runtime-wheel smoke passed. Reviewed all 21 staged public files and both
+  distributions' paths/content/secret patterns; private/runtime data is excluded, package sources
+  match staging, protected contracts are unchanged and historical log append-only. Hosted outcomes
+  are checked after push, not inferred from local success.
+- Next: separate snapshot-bound promotion decisions and deliberate profile integration, preserving
+  provenance and independent verification/completion. Before-edit gap/change reports remain separate;
+  semantic proof, full-resume publication, rendering/layout/PDF, ranking, history and cloud inference
+  remain unimplemented. A source proposal is not a verified accomplishment or permission to use claims.
