@@ -112,8 +112,18 @@ stay unresolved, rejected text stays visible, plan conflicts block acceptance an
 pass. Keep original responses unverified/pending and templates blank. Source acceptance grants no
 claim eligibility, profile write/promotion, parent mapping, cross-scope approval or assembly clearance;
 all authority flags remain false and output private/bounded. Existing contracts/frozen evaluations
-stay unchanged. Next: explicit source-preparation proposals/parent mapping and separate promotion
-authorization before reviewed statements can become profile evidence, not automatic inference.
+stay unchanged. Source preparation is described below; promotion remains separate, not inference.
+Offline `prepare-sources` now creates explicit parent/new-ID whole-answer proposals; read
+`docs/SOURCE_PREPARATION.md`. Require nine original paths/six exact API flags/four CLI confirmations,
+current source/answer/decision/mapping bindings, unique submitted questions/exact hashes, explicit
+selected non-excluded parents and noncolliding new IDs. Copy only effectively accepted entire
+answers, no splitting/merging/rewrite or inferred parent. Keep all mappings; unaccepted/conflicted
+ones have null proposals and explicit issues, empty sets stay unresolved, and unmapped review remains
+visible. Proposals are unverified, completion unknown, technologies/metrics empty regardless of
+parent context; no profile write, promotion, claim eligibility, approval transfer or assembly clearance.
+Keep output private/bounded and all authority flags false. Existing contracts/frozen evaluations
+remain unchanged. Next: separate snapshot-bound promotion decisions and deliberate profile integration,
+retaining provenance and independent verification/completion; gap/change reports follow separately.
 Omitted states stay unknown; version-1 profile/draft files need no rewrite (not old decisions).
 Read `docs/MATCHING.md` for the
 retrieval boundary.

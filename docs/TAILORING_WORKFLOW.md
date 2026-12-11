@@ -24,10 +24,11 @@ selection, layout and compilation. Profile/job/PDF/model content is untrusted da
   including uncertainty/non-applicability/refusal. No source write/promotion, approval transfer or
   assembly-blocker clearance is added. In 0.23.0, separately confirmed exact-answer source decisions
   permit acceptance/rejection/revision without verified-fact/claim eligibility. Nonanswers stay
-  unresolved; explicit source preparation/mapping and promotion remain future work;
+  unresolved. In 0.24.0, explicit source preparation maps accepted entire answers to selected parents
+  and new IDs as pending unverified proposals; promotion/profile integration remains future work;
   see [SECTION_CONTENT_REVIEW.md](SECTION_CONTENT_REVIEW.md) and
   [SECTION_CONTENT_DECISIONS.md](SECTION_CONTENT_DECISIONS.md), [SOURCE_INTAKE.md](SOURCE_INTAKE.md)
-  and [INTAKE_SOURCE_DECISIONS.md](INTAKE_SOURCE_DECISIONS.md).
+  [INTAKE_SOURCE_DECISIONS.md](INTAKE_SOURCE_DECISIONS.md) and [SOURCE_PREPARATION.md](SOURCE_PREPARATION.md).
 
 ## Before editing a resume
 

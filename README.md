@@ -124,6 +124,11 @@ reject them or request revision. Uncertainty/nonanswers stay unresolved, origina
 and no acceptance grants claim use or profile edits. See
 [docs/INTAKE_SOURCE_DECISIONS.md](docs/INTAKE_SOURCE_DECISIONS.md).
 
+`prepare-sources` now copies selected accepted answers into pending proposals with explicit existing
+parent entries and new accomplishment IDs. Full text/qualifiers stay unchanged, verification remains
+false and completion unknown. Unaccepted/blocked mappings stay visible without proposals; no profile
+write, promotion or claim use is authorized. See [docs/SOURCE_PREPARATION.md](docs/SOURCE_PREPARATION.md).
+
 **End-to-end resume generation is not implemented.** There is no cloud provider, relevance-ranking engine,
 database, template renderer, PDF compiler, API, or browser extension yet.
 Local verification and hosted CI results are reported separately.

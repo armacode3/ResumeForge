@@ -225,8 +225,14 @@ observations. Nonanswers and missing/revision choices stay unresolved, rejected 
 conflicts block acceptance and empty sets never pass. Original answers stay unverified/pending;
 no claim eligibility, profile write/promotion or assembly clearance. See `docs/INTAKE_SOURCE_DECISIONS.md`.
 
-**Next:** explicit source-preparation proposals/parent mapping and separate promotion authorization
-before reviewed statements can become profile evidence; before-edit gap/change reports follow separately.
+Implemented in 0.24.0: explicit source-preparation mappings and pending whole-answer proposals,
+requiring current source decisions, explicit selected non-excluded parents and distinct new IDs.
+Unaccepted/blocked mappings stay visible without proposals; verified remains false, completion
+unknown and no metrics/technologies are inferred. No profile write, promotion, eligibility or
+assembly clearance. See `docs/SOURCE_PREPARATION.md` and ADR-029.
+
+**Next:** separate snapshot-bound promotion decisions and deliberate profile integration, retaining
+provenance and independent verification/completion; before-edit gap/change reports follow separately.
 Keep the conservative wording default; semantic proof, full-resume approval, rendering and ranking
 remain unimplemented. No implicit research/live run, PDF import or model setup.
 

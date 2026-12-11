@@ -49,6 +49,8 @@ from resumeforge.resume import (
     load_section_content_decisions,
     load_section_content_selection,
     load_source_intake_answers,
+    load_source_preparation_mappings,
+    prepare_sources,
     review_metadata,
     review_resume,
     review_section_content,
@@ -918,4 +920,87 @@ def review_intake_command(
     if result.status == "blocked_by_plan" or (
         decisions is not None and result.status != "source_statements_reviewed_by_user"
     ):
+        raise typer.Exit(code=3)
+
+
+@app.command("prepare-sources")
+def prepare_sources_command(
+    profile: Annotated[Path, typer.Option("--profile", help="Explicit local Markdown profile.")],
+    job: Annotated[Path, typer.Option("--job", help="Exact local job source.")],
+    requirements: Annotated[
+        Path, typer.Option("--requirements", help="Reviewed requirements JSON.")
+    ],
+    selection: Annotated[Path, typer.Option("--selection", help="Reviewed plan selection JSON.")],
+    draft: Annotated[Path, typer.Option("--draft", help="Explicit current wording draft.")],
+    content_selection: Annotated[
+        Path, typer.Option("--content-selection", help="Explicit skill/course choices.")
+    ],
+    answers: Annotated[Path, typer.Option("--answers", help="Exact submitted intake answers.")],
+    source_decisions: Annotated[
+        Path,
+        typer.Option(
+            "--source-decisions", help="Independent intake source decisions, not a receipt."
+        ),
+    ],
+    mappings: Annotated[
+        Path, typer.Option("--mappings", help="Snapshot-bound explicit parent/new-ID mappings.")
+    ],
+    confirm_review: Annotated[
+        bool, typer.Option("--confirm-review", help="Acknowledge requirements and both selections.")
+    ] = False,
+    confirm_answers: Annotated[
+        bool, typer.Option("--confirm-answers", help="Confirm these submitted answers.")
+    ] = False,
+    confirm_source_decisions: Annotated[
+        bool,
+        typer.Option(
+            "--confirm-source-decisions", help="Confirm these independent source decisions."
+        ),
+    ] = False,
+    confirm_mappings: Annotated[
+        bool,
+        typer.Option("--confirm-mappings", help="Confirm these exact parents/IDs, not promotion."),
+    ] = False,
+) -> None:
+    """Prepare pending exact-text proposals; never promote evidence or write the profile."""
+    if not (confirm_review and confirm_answers and confirm_source_decisions and confirm_mappings):
+        raise typer.BadParameter(
+            "Confirm source review, answers, source decisions and mappings explicitly."
+        )
+    try:
+        document = load_job(job)
+        analysis = analyze_job(document, FakeProvider.from_file(requirements))
+        choices = load_selection(selection)
+        proposed = load_resume_document(draft)
+        content_choices = load_section_content_selection(content_selection)
+        supplied_answers = load_source_intake_answers(answers)
+        decisions = load_intake_source_decisions(source_decisions)
+        mapped = load_source_preparation_mappings(mappings)
+        candidate = load_profile(profile)
+        result = prepare_sources(
+            candidate.profile,
+            document,
+            analysis.requirements,
+            choices,
+            proposed,
+            content_choices,
+            supplied_answers,
+            decisions,
+            mapped,
+            requirements_reviewed=True,
+            selection_reviewed=True,
+            content_selection_reviewed=True,
+            answers_confirmed=True,
+            source_decisions_confirmed=True,
+            mappings_confirmed=True,
+        )
+    except (ProfileError, InputError, JobAnalysisError, PlanningError, ResumeError) as error:
+        typer.echo(f"Source preparation failed:\n{error}", err=True)
+        raise typer.Exit(code=1) from None
+    typer.echo(
+        "Offline pending source proposals; no profile writes, promotion, inference or rendering.",
+        err=True,
+    )
+    typer.echo(result.model_dump_json(indent=2))
+    if result.status != "pending_promotion_review":
         raise typer.Exit(code=3)

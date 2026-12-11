@@ -121,7 +121,8 @@ flags: `requirements_reviewed`, `selection_reviewed`, `content_selection_reviewe
 `answers_confirmed`, `decisions_confirmed`. No implicit source seed or prior receipt is accepted.
 Safe failures raise `ResumeError`; local reads may raise `InputError`.
 
-Next: explicit source-preparation proposals/parent mapping and separate promotion authorization
-before reviewed statements can become profile evidence. That integration is not implemented here;
-before-edit gap/change reports remain separate. Existing source/intake/provider/decision/assembly
+Separate [SOURCE_PREPARATION.md](SOURCE_PREPARATION.md) now covers explicit parent/new-ID mappings
+and pending whole-answer proposals, not profile writes or source promotion. Promotion decisions
+and deliberate profile integration remain future work; before-edit gap/change reports remain separate.
+Existing source/intake/provider/decision/assembly
 contracts and frozen evaluations are unchanged; no inference, research, PDF import or new dependency.
