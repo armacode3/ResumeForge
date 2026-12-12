@@ -152,6 +152,8 @@ Separate [SOURCE_INTAKE.md](SOURCE_INTAKE.md) now covers guided pending answers;
 decision passages, promote evidence or clear assembly blockers. Independent exact-answer source
 review is now documented in [INTAKE_SOURCE_DECISIONS.md](INTAKE_SOURCE_DECISIONS.md); it cannot grant
 content approvals or claim eligibility. [SOURCE_PREPARATION.md](SOURCE_PREPARATION.md) now covers
-explicit pending parent/new-ID proposals, not profile writes. Promotion, before-edit requirement gap
+explicit pending parent/new-ID proposals, not profile writes. Independent
+[SOURCE_PROMOTION_DECISIONS.md](SOURCE_PROMOTION_DECISIONS.md) now records addition permission without
+content approval or integration. Profile integration, before-edit requirement gap
 and proposed change/omission reports remain future separate slices.
 Research/PDF/ranking/rendering remain separate.

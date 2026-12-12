@@ -35,10 +35,13 @@ from resumeforge.resume import (
     ReviewDecisionResult,
     ReviewWorksheet,
     SourceIntakeReview,
+    SourcePreparationResult,
+    SourcePromotionResult,
     apply_intake_source_decisions,
     apply_metadata_decisions,
     apply_review_decisions,
     apply_section_content_decisions,
+    apply_source_promotion_decisions,
     assemble_resume,
     build_review_worksheet,
     load_intake_source_decisions,
@@ -50,6 +53,7 @@ from resumeforge.resume import (
     load_section_content_selection,
     load_source_intake_answers,
     load_source_preparation_mappings,
+    load_source_promotion_decisions,
     prepare_sources,
     review_metadata,
     review_resume,
@@ -961,12 +965,25 @@ def prepare_sources_command(
         bool,
         typer.Option("--confirm-mappings", help="Confirm these exact parents/IDs, not promotion."),
     ] = False,
+    promotion_decisions: Annotated[
+        Path | None,
+        typer.Option("--promotion-decisions", help="Separate exact-addition promotion decisions."),
+    ] = None,
+    confirm_promotion_decisions: Annotated[
+        bool,
+        typer.Option(
+            "--confirm-promotion-decisions",
+            help="Confirm exact additions, not verification or profile writes.",
+        ),
+    ] = False,
 ) -> None:
     """Prepare pending exact-text proposals; never promote evidence or write the profile."""
     if not (confirm_review and confirm_answers and confirm_source_decisions and confirm_mappings):
         raise typer.BadParameter(
             "Confirm source review, answers, source decisions and mappings explicitly."
         )
+    if (promotion_decisions is not None) != confirm_promotion_decisions:
+        raise typer.BadParameter("Pair --promotion-decisions with --confirm-promotion-decisions.")
     try:
         document = load_job(job)
         analysis = analyze_job(document, FakeProvider.from_file(requirements))
@@ -976,24 +993,49 @@ def prepare_sources_command(
         supplied_answers = load_source_intake_answers(answers)
         decisions = load_intake_source_decisions(source_decisions)
         mapped = load_source_preparation_mappings(mappings)
-        candidate = load_profile(profile)
-        result = prepare_sources(
-            candidate.profile,
-            document,
-            analysis.requirements,
-            choices,
-            proposed,
-            content_choices,
-            supplied_answers,
-            decisions,
-            mapped,
-            requirements_reviewed=True,
-            selection_reviewed=True,
-            content_selection_reviewed=True,
-            answers_confirmed=True,
-            source_decisions_confirmed=True,
-            mappings_confirmed=True,
+        promotions = (
+            load_source_promotion_decisions(promotion_decisions) if promotion_decisions else None
         )
+        candidate = load_profile(profile)
+        result: SourcePreparationResult | SourcePromotionResult
+        if promotions is not None:
+            result = apply_source_promotion_decisions(
+                candidate.profile,
+                document,
+                analysis.requirements,
+                choices,
+                proposed,
+                content_choices,
+                supplied_answers,
+                decisions,
+                mapped,
+                promotions,
+                requirements_reviewed=True,
+                selection_reviewed=True,
+                content_selection_reviewed=True,
+                answers_confirmed=True,
+                source_decisions_confirmed=True,
+                mappings_confirmed=True,
+                promotion_decisions_confirmed=True,
+            )
+        else:
+            result = prepare_sources(
+                candidate.profile,
+                document,
+                analysis.requirements,
+                choices,
+                proposed,
+                content_choices,
+                supplied_answers,
+                decisions,
+                mapped,
+                requirements_reviewed=True,
+                selection_reviewed=True,
+                content_selection_reviewed=True,
+                answers_confirmed=True,
+                source_decisions_confirmed=True,
+                mappings_confirmed=True,
+            )
     except (ProfileError, InputError, JobAnalysisError, PlanningError, ResumeError) as error:
         typer.echo(f"Source preparation failed:\n{error}", err=True)
         raise typer.Exit(code=1) from None
@@ -1002,5 +1044,7 @@ def prepare_sources_command(
         err=True,
     )
     typer.echo(result.model_dump_json(indent=2))
-    if result.status != "pending_promotion_review":
+    if result.status != (
+        "profile_additions_approved_by_user" if promotion_decisions else "pending_promotion_review"
+    ):
         raise typer.Exit(code=3)

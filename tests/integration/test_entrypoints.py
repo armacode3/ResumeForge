@@ -66,6 +66,8 @@ def test_installed_entrypoints_are_read_only(entrypoint: str, tmp_path: Path) ->
                 "--source-decisions",
                 "--confirm-mappings",
                 "--confirm-source-decisions",
+                "--promotion-decisions",
+                "--confirm-promotion-decisions",
                 "--answers",
                 "--draft",
             ],

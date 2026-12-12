@@ -122,7 +122,9 @@ flags: `requirements_reviewed`, `selection_reviewed`, `content_selection_reviewe
 Safe failures raise `ResumeError`; local reads may raise `InputError`.
 
 Separate [SOURCE_PREPARATION.md](SOURCE_PREPARATION.md) now covers explicit parent/new-ID mappings
-and pending whole-answer proposals, not profile writes or source promotion. Promotion decisions
-and deliberate profile integration remain future work; before-edit gap/change reports remain separate.
+and pending whole-answer proposals, not profile writes. Separate
+[SOURCE_PROMOTION_DECISIONS.md](SOURCE_PROMOTION_DECISIONS.md) now records exact-addition permission
+without verification/integration. Deliberate profile integration remains future work;
+before-edit gap/change reports remain separate.
 Existing source/intake/provider/decision/assembly
 contracts and frozen evaluations are unchanged; no inference, research, PDF import or new dependency.
